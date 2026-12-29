@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
@@ -127,7 +127,7 @@ function PhilosophySection({ member, page }: { member: Member; page: Page }) {
   const phil = page.philosophy;
 
   return (
-    <section
+    <section id="philosophy"
       style={{
         background: S.bgSurface,
         padding: `120px ${PAD}`,
@@ -232,7 +232,7 @@ function PrinciplesSection({ page }: { page: Page }) {
   const princ = page.principles;
 
   return (
-    <section
+    <section id="principles"
       style={{
         background: S.bgPrimary,
         padding: `120px ${PAD}`,
@@ -346,7 +346,7 @@ function RoleInTrioSection({ page }: { page: Page }) {
   const role = page.roleInTrio;
 
   return (
-    <section
+    <section id="core-role"
       style={{
         background: S.bgSurface,
         padding: `120px ${PAD}`,
@@ -653,7 +653,7 @@ function ClosingSection({ page }: { page: Page }) {
 
 function ExperienceSection({ experience }: { experience: { heading: string; summary: string; roles: string[]; skills: string; focus?: { label: string; body: string }[] } }) {
   return (
-    <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
+    <section id="experience" style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <ScrollReveal>
           <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>
@@ -681,7 +681,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
             })}
           </ScrollReveal>
         </div>
-        <div style={{ marginTop: "64px" }}>
+        <div id="technical-focus" style={{ marginTop: "64px" }}>
           <ScrollReveal>
             <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "16px" }}>Technical focus</p>
             <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, maxWidth: "760px", marginBottom: "32px" }}>{experience.skills}</p>
@@ -708,7 +708,7 @@ function PartnershipSection({ partnership, onBook }: {
   onBook: () => void;
 }) {
   return (
-    <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
+    <section id="partnerships" style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <ScrollReveal>
           <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>{partnership.label}</p>
@@ -721,6 +721,66 @@ function PartnershipSection({ partnership, onBook }: {
         </ScrollReveal>
       </div>
     </section>
+  );
+}
+
+const aboutSections = [
+  { id: "experience", label: "Experience" },
+  { id: "technical-focus", label: "Technical Focus" },
+  { id: "philosophy", label: "Philosophy" },
+  { id: "principles", label: "Operating Principles" },
+  { id: "core-role", label: "Core Role" },
+  { id: "writing", label: "Writing" },
+  { id: "partnerships", label: "Partnerships" },
+];
+
+function AboutTableOfContents() {
+  const [active, setActive] = useState("");
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "";
+      for (const section of aboutSections) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= 160) current = section.id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+    };
+  }, []);
+
+  return (
+    <motion.nav
+      className="about-toc"
+      aria-label="On this page"
+      initial={reduceMotion ? false : { opacity: 0, x: 8 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <p>On this page</p>
+      <ul>
+        {aboutSections.map(({ id, label }) => (
+          <li key={id}>
+            <a href={`#${id}`} aria-current={active === id ? "location" : undefined}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </motion.nav>
   );
 }
 
@@ -753,6 +813,7 @@ export default function MemberPage() {
         <BlogSection member={member} page={page} />
         {member.id === "the-lead" && "partnership" in page && <PartnershipSection partnership={page.partnership} onBook={openBooking} />}
         <ClosingSection page={page} />
+        {member.id === "the-lead" && <AboutTableOfContents />}
       </main>
       )}
     </PageLayout>
