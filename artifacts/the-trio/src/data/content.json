@@ -36,8 +36,8 @@
         "body": "By the time most teams discover the product direction was wrong, months have passed. The prototype comes after the contract, not before it."
       }
     ],
-    "pullQuote": "The Lead works differently.",
-    "pullQuoteBody": "The intake session is not requirement gathering. It is domain research. By the time it concludes, the product direction is clear and grounded in reality.",
+    "pullQuote": "How I approach the work.",
+    "pullQuoteBody": "I use the intake session to understand the domain, test assumptions and clarify what the product needs to do.",
     "footnote": "Grounded in Evans' Domain-Driven Design, Christensen's Jobs-to-Be-Done, and the British Design Council's Double Diamond framework."
   },
   "process": {
@@ -49,109 +49,51 @@
     "stages": [
       {
         "number": "STAGE 01",
-        "title": "Intelligent Outreach",
-        "body": "Before you reach me, the system is already working. Market context, positioning signals, and product opportunities are being sensed and framed."
+        "title": "First Contact",
+        "body": "We talk about your business, the problem you want to solve and who will use the product."
       },
       {
         "number": "STAGE 02",
-        "title": "Structured Intake",
-        "body": "You book. You provide context. The system begins domain research and prepares a briefing before the first session."
+        "title": "Project Intake",
+        "body": "I gather the context, constraints and existing workflows. Together we identify the priorities for the first version."
       },
       {
         "number": "STAGE 03",
-        "title": "Deep Session",
-        "body": "A small number of high-value conversations. I clarify, challenge, and expand the product model until the path is obvious."
+        "title": "Working Session",
+        "body": "I map the domain and review open questions with you until we agree on a practical direction."
       },
       {
         "number": "STAGE 04",
-        "title": "Parallel Build",
-        "body": "While the strategy is being refined, the prototype begins to take shape. The domain model is made concrete quickly."
+        "title": "Prototype",
+        "body": "I build a prototype around the agreed workflows so we can test the experience and refine the scope."
       },
       {
         "number": "STAGE 05",
-        "title": "Convergence",
-        "body": "Requirements finalize. The demo is ready. Product direction is clear. The next steps are obvious because the model was grounded from the start."
+        "title": "Delivery Plan",
+        "body": "We review the prototype, confirm requirements and decide what to build next."
       }
     ]
   },
-  "system": {
-    "label": "The System",
-    "heading": [
-      "One product lens.",
-      "One execution path."
-    ],
-    "cards": [
-      {
-        "tag": "The Lead → Market",
-        "title": "Product Strategy",
-        "body": "The system knows the domain, patterns, and constraints. It helps frame the product direction, sharpen the opportunity, and translate ambiguity into a strategy that can be tested quickly.",
-        "footer": "This is how the work starts."
-      },
-      {
-        "tag": "Client Product → Market",
-        "title": "Delivery",
-        "body": "Once the product direction is clear, the same capability is applied to the client's domain and context. The result is not just a working build — it is a product introduced with clarity and intent.",
-        "footer": "Your product, positioned from day one."
-      }
-    ],
-    "flow": {
-      "nodes": [
-        {
-          "title": "Client Intake",
-          "lines": [
-            "domain context",
-            "constraints + goals"
-          ]
-        },
-        {
-          "title": "AI System",
-          "lines": [
-            "research",
-            "synthesis",
-            "modeling"
-          ]
-        },
-        {
-          "title": "The Lead",
-          "lines": [
-            "strategy + direction"
-          ],
-          "aside": {
-            "title": "Domain Expertise",
-            "lines": [
-              "emergent"
-            ]
-          }
-        },
-        {
-          "title": "Product",
-          "lines": [
-            "+ market framing"
-          ]
-        }
-      ]
-    }
-  },
   "trio": {
-    "label": "The Lead",
+    "label": "About Me",
     "heading": [
-      "One role.",
-      "One clear product direction."
+      "Meet the engineer",
+      "behind the work."
     ],
-    "closingQuote": "I model the problem, shape the strategy, and turn ambiguity into a product path.",
+    "closingQuote": "I connect product decisions with the realities of building and operating software.",
     "members": [
       {
         "id": "the-lead",
         "path": "/the-lead",
         "navLabel": "ABOUT ME",
-        "role": "The Lead",
-        "title": "System Architect",
-        "plain": "I figure out what actually needs to be built — and why.",
-        "body": "I think in systems before I think in code. My role is conceptual integrity — making sure the product reflects reality accurately, not just what was requested.\n\nI am the primary knowledge cruncher in every intake session. By the end, the answer is clear: this is the product direction, and this is why.",
+        "role": "Ajay Dahal",
+        "title": "Software Engineer & Technical Partner",
+        "plain": "I design and build systems across mobile, web, backend and AI tooling.",
+        "body": "I work across the product lifecycle, from understanding a business workflow to choosing the architecture, building the interface and implementing the services behind it.\n\nMy approach is framework-agnostic. I choose tools around the domain, the team and the operating constraints, and I stay close to the implementation.",
         "tags": [
-          "Domain Modeling",
-          "Architecture",
-          "Product Strategy"
+          "System Architecture",
+          "Full-Stack Engineering",
+          "AI Tooling"
         ],
         "page": {
           "heroSubtitle": "I turn ambiguity into clarity. Strategy, structure, and product direction before execution.",
@@ -202,28 +144,27 @@
             "stages": [
               {
                 "label": "Before the Session",
-                "body": "The system prepares a domain briefing. I review it, identify gaps, and formulate the questions that will drive the conversation."
+                "body": "Before the session, I research the domain, identify gaps in the available context and prepare questions for our conversation."
               },
               {
                 "label": "During the Session",
-                "body": "I am the primary listener and questioner. Every answer is processed through the lens of domain modeling — what entities exist, what relationships matter, what the real constraints are."
+                "body": "I listen to how the business works, map the important entities and relationships, and clarify the constraints with you."
               },
               {
                 "label": "After the Session",
-                "body": "The product model is refined. I emerge with a clear direction and a grounded plan for execution, not just a stack of notes."
+                "body": "I refine the product model using what we discussed and prepare a practical plan for the next steps."
               }
             ]
           },
           "blog": {
             "label": "Writing",
             "heading": [
-              "From the Lead's",
-              "notebook."
+              "From my notebook."
             ]
           },
           "closing": {
             "quote": "This is what you need, and this is why.",
-            "attribution": "— The Lead, at the end of every intake session"
+            "attribution": "— Ajay Dahal"
           },
           "portfolio": [
             {
@@ -289,13 +230,39 @@
           ],
           "experience": {
             "heading": "Engineering background",
-            "summary": "I’m Ajay Dahal, a senior software engineer based in Kathmandu, Nepal. I build mobile and web applications, with a focus on Flutter, full-stack systems and geospatial products.",
+            "summary": "I’m Ajay Dahal, a senior software engineer based in Kathmandu, Nepal. I work across mobile, web, backend and AI systems, with experience in technical leadership and product delivery.",
             "roles": [
-              "Kaha / Masovison Technology · Mobile Engineer, Team Lead and Project Manager · 2023–2026",
+              "Kaha / Masovison Technology · Mobile Engineer → Team Lead → Project Manager · 2023–2026",
               "Sastodeal · Mobile Engineer · 2020–2023",
               "Delta Tech · Flutter Developer · 2020"
             ],
-            "skills": "My work spans mobile, full-stack, and AI systems. I build AI-assisted development tooling and have implemented Model Context Protocol infrastructure in Dart."
+            "skills": "I work across mobile, web, backend and AI systems. I choose frameworks around the domain, delivery constraints and the people who will maintain the product.",
+            "focus": [
+              {
+                "label": "Mobile and commerce",
+                "body": "Flutter and Dart, Riverpod, payment integrations, server-driven interfaces and remote feature configuration. At Sastodeal I worked on commerce flows and a dynamic homepage that could change without an app release."
+              },
+              {
+                "label": "Web and backend",
+                "body": "React, TypeScript, Next.js, NestJS and Python APIs. I work with PostgreSQL and MongoDB, using repository boundaries and dependency injection where storage needs to vary."
+              },
+              {
+                "label": "Geospatial systems",
+                "body": "My work includes map interfaces, location search, geofencing and geospatial data processing. I have used Google Maps, OpenStreetMap and PostGIS in projects with different mapping needs."
+              },
+              {
+                "label": "AI and developer tooling",
+                "body": "I build model integrations, retrieval-augmented generation workflows and Model Context Protocol infrastructure. My tooling work includes provider routing, retries and context management."
+              },
+              {
+                "label": "AI-assisted engineering and delivery",
+                "body": "I work fluently with Claude Code and Codex for research, implementation, review and testing. My workflow combines specification-driven development, test-driven development (TDD) and Clean Architecture, with clear acceptance criteria and tests guiding changes across layers."
+              },
+              {
+                "label": "Payment integrations",
+                "body": "I have integrated eSewa, Khalti, Cybersource and other payment providers into commerce applications. My work includes provider-specific flows, webhook handling, retries and idempotency to keep payment and order states consistent."
+              }
+            ]
           },
           "partnership": {
             "label": "Partnerships",
@@ -319,7 +286,7 @@
       {
         "label": "Domain-Driven Design · Evans, 2003",
         "claim": "Domain expertise through structured collaboration",
-        "body": "Developers who become domain experts are the most effective builders. The intake session is knowledge crunching — and it ends when the Lead knows the domain.",
+        "body": "I use intake conversations to build my understanding of the domain and test the model with the people who know the business.",
         "source": "Eric Evans' official DDD resource hub — the primary home for the methodology.",
         "link": "https://www.domainlanguage.com/ddd/",
         "linkLabel": "domainlanguage.com/ddd →"
@@ -327,7 +294,7 @@
       {
         "label": "Jobs-to-Be-Done · Christensen, Harvard",
         "claim": "The real need behind the stated requirement",
-        "body": "Clients are experts in their own experience. They are not experts in the solution space. The Lead excavates the job beneath the requirement — and builds for that.",
+        "body": "I ask what progress the customer is trying to make, then use that understanding to evaluate the proposed solution.",
         "source": "Original peer-reviewed article published by Harvard Business Review, September 2016.",
         "link": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done",
         "linkLabel": "hbr.org — Know Your Customers' Jobs →"
@@ -335,7 +302,7 @@
       {
         "label": "Double Diamond · British Design Council, 2005",
         "claim": "Problem definition is half the work",
-        "body": "Teams that define the right problem before building produce better outcomes. The Lead's intake is the first diamond — run before most teams start theirs.",
+        "body": "I explore the problem space with the client before narrowing the scope and testing a direction.",
         "source": "The Design Council's own page for their own framework. Nothing more authoritative exists.",
         "link": "https://www.designcouncil.org.uk/our-resources/the-double-diamond/",
         "linkLabel": "designcouncil.org.uk →"
@@ -343,7 +310,7 @@
       {
         "label": "Lean Startup · Ries, 2011",
         "claim": "The prototype is a hypothesis, not a promise",
-        "body": "The parallel build during intake is not a bet on correct requirements. It is the Build-Measure-Learn loop run at the intake stage — making the alignment conversation concrete.",
+        "body": "I use early prototypes to test assumptions and refine the product direction with feedback.",
         "source": "Eric Ries' official Lean Startup methodology page — the principles, in full, for free.",
         "link": "https://theleanstartup.com/principles",
         "linkLabel": "theleanstartup.com/principles →"
@@ -351,7 +318,7 @@
       {
         "label": "The Trusted Advisor · Maister, Green & Galford",
         "claim": "Trust is earned through demonstrated competence",
-        "body": "Trustworthiness = (Credibility + Reliability + Intimacy) ÷ Self-Orientation. The intake system is designed to address all four variables directly.",
+        "body": "I use the trust equation as a reminder to build credibility, follow through and stay focused on the client’s needs.",
         "source": "The Trust Equation — explained in full on the authors' own firm's website.",
         "link": "https://trustedadvisor.com/why-trust-matters/understanding-trust/understanding-the-trust-equation",
         "linkLabel": "trustedadvisor.com — Trust Equation →"
@@ -359,7 +326,7 @@
       {
         "label": "Agentic Coding Trends · Anthropic, 2026",
         "claim": "Small teams with agentic tools outperform large teams",
-        "body": "One engineer can now maintain systems that previously required teams. A single lead-led operating model is designed around this reality.",
+        "body": "I use AI-assisted tools to accelerate implementation and review, while keeping responsibility for architecture, testing and delivery.",
         "source": "Anthropic's official 2026 Agentic Coding Trends Report. Note: download requires an email.",
         "link": "https://resources.anthropic.com/2026-agentic-coding-trends-report",
         "linkLabel": "anthropic.com — 2026 Trends Report →"
@@ -369,9 +336,9 @@
   "portfolio": {
     "label": "Work",
     "heading": [
-      "Built by the Lead."
+      "My work."
     ],
-    "subheading": "Filed by how the work was shaped.",
+    "subheading": "Projects, case studies and the architecture behind them.",
     "categories": [
       {
         "id": "hospitality",
@@ -913,7 +880,7 @@
       },
       {
         "id": "ecommerce",
-        "tabLabel": "E-commerce",
+        "tabLabel": "Storefront",
         "caseStudy": {
           "label": "Case Study — E-commerce",
           "heading": [
@@ -936,7 +903,9 @@
               "label": "Direction",
               "body": "Keep catalogue preparation, live commerce and demo delivery connected through clear handoffs. Staff review imported products before publication, and demos use sample data without changing live inventory or orders."
             }
-          ]
+          ],
+          "cover": "/images/storefront-showcase.jpeg",
+          "coverCaption": "Storefront design preview"
         },
         "projects": [],
         "architecture": {
@@ -1001,29 +970,41 @@
           "sections": [
             {
               "label": "A store I knew",
-              "body": "Kafal is a friend’s clothing store in Biratnagar. I built a storefront demo to show how the business could present its catalogue and handle online shopping. Seeing the concept working gave us something concrete to discuss.",
+              "body": "Kafal is a friend’s clothing store in Biratnagar. I built a storefront demo to show how the business could present its catalogue and handle online shopping. The working preview gave us a concrete starting point for the conversation.",
               "url": "https://www.instagram.com/kafalstore/",
               "linkLabel": "Kafal on Instagram"
             },
             {
-              "label": "The pricing conversation",
-              "body": "When I presented the price of NPR 60,000, my friend decided not to proceed. The demo helped explain the product, but we did not reach an agreement on the cost."
+              "label": "The Kafal proposal",
+              "body": "I prepared a project overview for Kafal with design previews and a proposed path to an online store. When I presented the price of NPR 60,000, my friend decided not to proceed.",
+              "url": "https://kafalstore-onboarding.netlify.app/",
+              "linkLabel": "View the Kafal proposal"
             },
             {
-              "label": "Outreach beyond Kafal",
-              "body": "I contacted other clothing businesses operating through Instagram. Responses were limited, much like my experience reaching out to beauty businesses for the booking platform. I learned how difficult it can be to start a business conversation through social messages alone."
+              "label": "Exploring other stores",
+              "body": "After Kafal opted out, I adapted the storefront for Blend and Baseic to demonstrate how the same commerce system could support different clothing-store identities. I also reached out to Instagram-based businesses. Responses were limited, much like my earlier experience with beauty businesses.",
+              "links": [
+                {
+                  "url": "https://demo-blend.netlify.app/",
+                  "label": "Explore Blend demo"
+                },
+                {
+                  "url": "https://demo-baseic.netlify.app/",
+                  "label": "Explore Baseic demo"
+                }
+              ]
             },
             {
               "label": "Building a repeatable workflow",
-              "body": "The work left me with a local Instagram catalogue tool and browser interface for collecting posts, reviewing assisted product suggestions and exporting draft catalogue data. I can use that workflow to prepare a store’s products for review and import."
+              "body": "The work left me with a local Instagram catalogue tool and browser interface for collecting posts, reviewing assisted product suggestions and exporting draft catalogue data. I can use it to prepare products for owner review and import."
             },
             {
               "label": "What I can offer now",
-              "body": "The storefront, admin workspace and branded demo generator form a reusable commerce system. I can prepare a tailored demo for clothing stores and similar Instagram-based businesses, then configure the catalogue, branding and operational workflows for a live deployment. Pricing, product data and publication still need owner agreement."
+              "body": "The storefront, admin workspace and branded demo generator form a reusable commerce system. I can prepare a tailored preview for clothing stores and similar businesses, then configure the catalogue, branding and operational workflows for a live deployment. Pricing, product data and publication still need owner agreement."
             },
             {
               "label": "What I learned",
-              "body": "A reusable pipeline makes it easier to demonstrate the value of a store early. I still need to establish the owner’s budget and priorities before committing to a full build."
+              "body": "A reusable pipeline makes it easier to demonstrate a store early. I also need to establish the owner’s budget and priorities before committing to a full build."
             }
           ]
         }
@@ -1036,7 +1017,7 @@
       "A few conversations.",
       "A working product."
     ],
-    "body": "Book a session with the Lead. You'll provide context. I prepare the model and the direction. By the time we meet, the system has already begun working on your problem.",
+    "body": "Book a session and share some context about your business. I’ll review it, research the domain and prepare questions so we can focus our conversation on the product direction.",
     "button": "Book a Session →",
     "footnote": "No retainer. No discovery fee. One focused engagement."
   },

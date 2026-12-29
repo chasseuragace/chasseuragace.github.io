@@ -11,7 +11,7 @@ export const person = {
     "https://www.instagram.com/chasseuragace/"
   ],
   address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
-  knowsAbout: ["Flutter", "Dart", "TypeScript", "React", "NestJS", "Python", "PostgreSQL", "Geospatial systems", "AI agent tooling", "Software architecture"]
+  knowsAbout: ["Flutter", "Dart", "TypeScript", "React", "NestJS", "Python", "PostgreSQL", "Geospatial systems", "AI agent tooling", "Retrieval-augmented generation", "MongoDB", "PostGIS", "Software architecture"]
 };
 export const pages = {
   "/": {

@@ -26,9 +26,11 @@ interface Category {
     label: string;
     heading: string[];
     items: CaseStudyItem[];
+    cover?: string;
+    coverCaption?: string;
   };
   projects: Project[];
-  experience?: { title: string; sections: { label: string; body: string; url?: string; linkLabel?: string }[] };
+  experience?: { title: string; sections: { label: string; body: string; url?: string; linkLabel?: string; links?: { url: string; label: string }[] }[] };
   architecture: {
     title: string;
     description: string;
@@ -79,27 +81,6 @@ function ProjectCard({ project }: { project: Project }) {
             alt={project.title}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
-        ) : hasUrl ? (
-          <>
-            <iframe
-              src={project.url}
-              title={project.title}
-              style={{
-                width: "100%",
-                height: "100%",
-                border: "none",
-                pointerEvents: "none",
-              }}
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
-            />
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-              }}
-            />
-          </>
         ) : (
           <div
             style={{
@@ -113,7 +94,7 @@ function ProjectCard({ project }: { project: Project }) {
               color: S.textGhost,
             }}
           >
-            No preview available
+            {project.title}
           </div>
         )}
       </div>
@@ -173,6 +154,13 @@ function CaseStudy({ caseStudy }: { caseStudy: Category["caseStudy"] }) {
           <span key={i} style={{ display: "block" }}>{line}</span>
         ))}
       </h3>
+
+      {caseStudy.cover && (
+        <figure style={{ margin: "0 0 40px", maxWidth: "1000px" }}>
+          <img src={caseStudy.cover} alt={caseStudy.coverCaption ?? "Project preview"} style={{ display: "block", width: "100%", height: "auto", border: `1px solid ${S.bgBorder}` }} />
+          {caseStudy.coverCaption && <figcaption style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, marginTop: "12px" }}>{caseStudy.coverCaption}</figcaption>}
+        </figure>
+      )}
 
       <div
         style={{
@@ -468,6 +456,9 @@ export default function Portfolio() {
                     <h4 style={{ fontFamily: S.mono, fontSize: "13px", color: S.accent, marginBottom: "12px" }}>{section.label}</h4>
                     <p style={{ fontFamily: S.serif, fontSize: "17px", lineHeight: 1.75, color: S.textPrimary }}>{section.body}</p>
                     {section.url && <a href={section.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "12px", color: S.accent, fontFamily: S.mono, fontSize: "13px", textDecoration: "underline" }}>{section.linkLabel ?? section.url} ↗</a>}
+                    {section.links && <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", marginTop: "12px" }}>
+                      {section.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{ color: S.accent, fontFamily: S.mono, fontSize: "13px", textDecoration: "underline" }}>{link.label} ↗</a>)}
+                    </div>}
                   </div>
                 ))}
               </section>

@@ -335,3 +335,53 @@ body {
     gap: 32px;
   }
 }
+
+.lead-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 6vw, 80px);
+  padding-top: 32px;
+  border-top: 1px solid var(--bg-border);
+}
+@media (max-width: 768px) {
+  .lead-profile { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.technical-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .technical-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .technical-focus-grid { grid-template-columns: 1fr; }
+}
+
+.author-handle {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+.author-handle:hover, .author-handle:focus-visible { color: var(--accent); }
+.author-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-border);
+  color: var(--accent);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.author-handle:hover .author-tooltip, .author-handle:focus-visible .author-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

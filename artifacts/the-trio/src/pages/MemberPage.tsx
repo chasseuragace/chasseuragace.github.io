@@ -639,14 +639,19 @@ function ClosingSection({ page }: { page: Page }) {
             color: S.textMid,
           }}
         >
-          {closing.attribution}
+          {closing.attribution === "— Ajay Dahal" ? (
+            <>— <a className="author-handle" href="https://github.com/chasseuragace" target="_blank" rel="noopener noreferrer">
+              Ajay Dahal
+              <span className="author-tooltip" aria-hidden="true">chasseuragace</span>
+            </a></>
+          ) : closing.attribution}
         </p>
       </ScrollReveal>
     </section>
   );
 }
 
-function ExperienceSection({ experience }: { experience: { heading: string; summary: string; roles: string[]; skills: string } }) {
+function ExperienceSection({ experience }: { experience: { heading: string; summary: string; roles: string[]; skills: string; focus?: { label: string; body: string }[] } }) {
   return (
     <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -661,7 +666,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
             {experience.summary}
           </p>
         </ScrollReveal>
-        <div className="experience-layout">
+        <div style={{ maxWidth: "760px" }}>
           <ScrollReveal>
             <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "20px" }}>Career</p>
             {experience.roles.map((role) => {
@@ -675,12 +680,23 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
               );
             })}
           </ScrollReveal>
-          <ScrollReveal delay={0.08}>
-            <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "20px" }}>Technical focus</p>
-            <div style={{ background: S.bgCard, border: `1px solid ${S.bgBorder}`, padding: "clamp(22px, 3vw, 36px)" }}>
-              <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textPrimary }}>{experience.skills}</p>
-            </div>
+        </div>
+        <div style={{ marginTop: "64px" }}>
+          <ScrollReveal>
+            <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "16px" }}>Technical focus</p>
+            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, maxWidth: "760px", marginBottom: "32px" }}>{experience.skills}</p>
           </ScrollReveal>
+          <div className="technical-focus-grid">
+            {experience.focus?.map((focus, index) => (
+              <ScrollReveal key={focus.label} delay={index * 0.04}>
+                <article style={{ height: "100%", background: S.bgCard, border: `1px solid ${S.bgBorder}`, padding: "clamp(22px, 3vw, 32px)" }}>
+                  <p aria-hidden="true" style={{ fontFamily: S.mono, fontSize: "11px", color: S.accent, marginBottom: "18px" }}>{String(index + 1).padStart(2, "0")}</p>
+                  <h3 style={{ fontFamily: S.serif, fontSize: "24px", lineHeight: 1.2, color: S.textPrimary, marginBottom: "14px" }}>{focus.label}</h3>
+                  <p style={{ fontFamily: S.serif, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary }}>{focus.body}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

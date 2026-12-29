@@ -399,207 +399,30 @@ function StageCard({ stage, index, lineInView }: { stage: typeof content.process
   );
 }
 
-type FlowNodeData = { title: string; lines?: string[]; aside?: { title: string; lines?: string[] } };
-
-function FlowBox({ node, primary }: { node: { title: string; lines?: string[] }; primary?: boolean }) {
+function TrioSection({ onBookClick }: { onBookClick: () => void }) {
+  const member = content.trio.members[0];
   return (
-    <div
-      style={{
-        border: `1px solid ${primary ? S.accentDim : S.bgBorder}`,
-        background: S.bgPrimary,
-        padding: "16px 22px",
-        minWidth: "170px",
-        textAlign: "center",
-      }}
-    >
-      <p
-        style={{
-          fontFamily: S.mono,
-          fontSize: "12px",
-          letterSpacing: "0.1em",
-          textTransform: "uppercase",
-          color: primary ? S.accent : S.textMid,
-          marginBottom: node.lines?.length ? "8px" : 0,
-        }}
-      >
-        {node.title}
-      </p>
-      {node.lines?.map((line) => (
-        <p key={line} style={{ fontFamily: S.mono, fontSize: "12px", lineHeight: 1.6, color: S.textSecondary }}>
-          {line}
-        </p>
-      ))}
-    </div>
-  );
-}
-
-function FlowConnector() {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "8px 0" }} aria-hidden="true">
-      <div style={{ width: "1px", height: "22px", background: S.accentDim }} />
-      <span style={{ fontFamily: S.mono, fontSize: "12px", color: S.accent, lineHeight: 1, marginTop: "-3px" }}>▼</span>
-    </div>
-  );
-}
-
-function PipelineFlow() {
-  const nodes = content.system.flow.nodes as FlowNodeData[];
-  return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-      {nodes.map((node, i) => (
-        <div key={node.title} style={{ display: "contents" }}>
-          {node.aside ? (
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: "4px" }}>
-              <FlowBox node={node} primary />
-              <div style={{ display: "flex", alignItems: "center" }}>
-                <span style={{ fontFamily: S.mono, fontSize: "13px", color: S.accent, padding: "0 2px" }} aria-hidden="true">◄</span>
-                <div style={{ width: "20px", height: "1px", background: S.accentDim }} aria-hidden="true" />
-                <FlowBox node={node.aside} />
-              </div>
-            </div>
-          ) : (
-            <FlowBox node={node} primary />
-          )}
-          {i < nodes.length - 1 && <FlowConnector />}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function SystemSection() {
-  return (
-    <section
-      style={{
-        background: S.bgPrimary,
-        padding: `120px ${PAD}`,
-        borderTop: `1px solid ${S.bgBorder}`,
-      }}
-    >
+    <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
         <ScrollReveal>
-          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>
-            {content.system.label}
-          </p>
-          <h2
-            style={{
-              fontFamily: S.serif,
-              fontSize: "clamp(32px, 4vw, 52px)",
-              lineHeight: 1.15,
-              color: S.textPrimary,
-              marginBottom: "64px",
-            }}
-          >
-            {content.system.heading.map((line, i) => (
-              <span key={i} style={{ display: "block" }}>{line}</span>
-            ))}
+          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>{content.trio.label}</p>
+          <h2 style={{ fontFamily: S.serif, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.15, color: S.textPrimary, marginBottom: "48px" }}>
+            {content.trio.heading.map((line) => <span key={line} style={{ display: "block" }}>{line}</span>)}
           </h2>
         </ScrollReveal>
-
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px", alignItems: "start" }} className="system-grid">
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-            {content.system.cards.map((card, i) => (
-              <ScrollReveal key={card.tag} delay={i * 0.1}>
-                <div
-                  style={{
-                    background: S.bgCard,
-                    border: `1px solid ${S.bgBorder}`,
-                    padding: "32px",
-                  }}
-                >
-                  <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "16px" }}>
-                    {card.tag}
-                  </p>
-                  <p style={{ fontFamily: S.mono, fontSize: "14px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "20px" }}>
-                    {card.body}
-                  </p>
-                  <p style={{ fontFamily: S.mono, fontSize: "11px", color: S.textSecondary, letterSpacing: "0.04em" }}>
-                    {card.footer}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          <ScrollReveal delay={0.2} className="system-pipeline">
-            <div
-              style={{
-                background: S.bgCard,
-                border: `1px solid ${S.bgBorder}`,
-                padding: "40px 32px",
-              }}
-            >
-              <PipelineFlow />
+        <div className="lead-profile">
+          <ScrollReveal>
+            <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.accent, letterSpacing: "0.08em", marginBottom: "12px" }}>{member.role}</p>
+            <h3 style={{ fontFamily: S.serif, fontSize: "clamp(26px, 3vw, 38px)", lineHeight: 1.2, color: S.textPrimary, marginBottom: "24px" }}>{member.title}</h3>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {member.tags.map((tag) => <span key={tag} style={{ fontFamily: S.mono, fontSize: "11px", color: S.textSecondary, border: `1px solid ${S.bgBorder}`, padding: "6px 10px" }}>{tag}</span>)}
             </div>
           </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            {member.body.split("\n\n").map((paragraph) => <p key={paragraph} style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "20px" }}>{paragraph}</p>)}
+            <a href="/the-lead" style={{ display: "inline-block", fontFamily: S.mono, fontSize: "13px", color: S.accent, marginTop: "12px", textDecoration: "underline", textUnderlineOffset: "4px" }}>More about me →</a>
+          </ScrollReveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function TrioSection({ onBookClick }: { onBookClick: () => void }) {
-  const isSingleMember = content.trio.members.length === 1;
-
-  return (
-    <section
-      style={{
-        background: S.bgSurface,
-        padding: `120px ${PAD}`,
-        borderTop: `1px solid ${S.bgBorder}`,
-      }}
-    >
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <ScrollReveal>
-          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>
-            {content.trio.label}
-          </p>
-          <h2
-            style={{
-              fontFamily: S.serif,
-              fontSize: "clamp(32px, 4vw, 52px)",
-              lineHeight: 1.15,
-              color: S.textPrimary,
-              marginBottom: "64px",
-            }}
-          >
-            {content.trio.heading.map((line, i) => (
-              <span key={i} style={{ display: "block" }}>{line}</span>
-            ))}
-          </h2>
-        </ScrollReveal>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: isSingleMember ? "minmax(0, 760px)" : "repeat(3, 1fr)",
-            justifyContent: isSingleMember ? "center" : "unset",
-            gap: "24px",
-            marginBottom: "56px",
-          }}
-          className="trio-grid"
-        >
-          {content.trio.members.map((member, i) => (
-            <ScrollReveal key={member.role} delay={i * 0.1}>
-              <MemberCard member={member} />
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <ScrollReveal delay={0.3}>
-          <p
-            style={{
-              fontFamily: S.serif,
-              fontStyle: "italic",
-              fontSize: "18px",
-              color: S.textSecondary,
-              textAlign: "center",
-              lineHeight: 1.5,
-            }}
-          >
-            &ldquo;{content.trio.closingQuote}&rdquo;
-          </p>
-        </ScrollReveal>
       </div>
     </section>
   );
