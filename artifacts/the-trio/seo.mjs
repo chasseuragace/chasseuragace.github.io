@@ -46,7 +46,7 @@ export function structuredData(path) {
     "@graph": [
       person,
       { "@type": "WebSite", "@id": siteUrl + "/#website", url: siteUrl + "/", name: "The Lead", author: { "@id": person["@id"] } },
-      { "@type": path === "/the-lead" ? "AboutPage" : "WebPage", "@id": siteUrl + path + "#webpage", url: siteUrl + path, name: page.title, description: page.description, isPartOf: { "@id": siteUrl + "/#website" }, about: { "@id": person["@id"] } }
+      { "@type": path.includes("/blog/") ? "BlogPosting" : path === "/the-lead" ? "AboutPage" : "WebPage", "@id": siteUrl + path + "#webpage", url: siteUrl + path, name: page.title, ...(path.includes("/blog/") ? { headline: page.heading, author: { "@id": person["@id"] }, datePublished: page.date } : {}), description: page.description, isPartOf: { "@id": siteUrl + "/#website" }, about: { "@id": person["@id"] } }
     ]
   };
 }

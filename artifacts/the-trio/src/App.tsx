@@ -15,8 +15,24 @@ function PageMetadata() {
   const [location] = useLocation();
   useEffect(() => {
     const path = location.replace(/\/$/, "") || "/";
+    let cancelled = false;
+    async function applyMetadata() {
+      if (!pages[path]) {
+        const match = path.match(/^\/([a-z0-9-]+)\/blog\/([a-z0-9-]+)$/);
+        if (!match) return;
+        try {
+          const response = await fetch(`/md/${match[1]}/_index.json`);
+          if (!response.ok) return;
+          const posts: { slug: string; title: string; excerpt: string; date: string }[] = await response.json();
+          const post = posts.find((entry) => entry.slug === match[2]);
+          if (!post || cancelled) return;
+          pages[path] = { title: `${post.title} | Ajay Dahal`, description: post.excerpt || post.title, heading: post.title, summary: post.excerpt || post.title, ...{ date: post.date } };
+        } catch {
+          return;
+        }
+      }
+      if (cancelled) return;
     const page = pages[path];
-    if (!page) return;
     document.title = page.title;
     const meta = (selector: string, attribute: string, key: string, value: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -46,6 +62,9 @@ function PageMetadata() {
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(structuredData(path));
+    }
+    void applyMetadata();
+    return () => { cancelled = true; };
   }, [location]);
   return null;
 }

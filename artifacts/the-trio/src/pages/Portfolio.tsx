@@ -155,13 +155,6 @@ function CaseStudy({ caseStudy }: { caseStudy: Category["caseStudy"] }) {
         ))}
       </h3>
 
-      {caseStudy.cover && (
-        <figure style={{ margin: "0 0 40px", maxWidth: "1000px" }}>
-          <img src={caseStudy.cover} alt={caseStudy.coverCaption ?? "Project preview"} style={{ display: "block", width: "100%", height: "auto", border: `1px solid ${S.bgBorder}` }} />
-          {caseStudy.coverCaption && <figcaption style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, marginTop: "12px" }}>{caseStudy.coverCaption}</figcaption>}
-        </figure>
-      )}
-
       <div
         style={{
           display: "grid",
@@ -183,6 +176,13 @@ function CaseStudy({ caseStudy }: { caseStudy: Category["caseStudy"] }) {
           </div>
         ))}
       </div>
+      {caseStudy.cover && (
+        <figure style={{ margin: "0 0 64px", maxWidth: "1000px" }}>
+          <img src={caseStudy.cover} alt={caseStudy.coverCaption ?? "Project preview"} style={{ display: "block", width: "100%", height: "auto", border: `1px solid ${S.bgBorder}` }} />
+          {caseStudy.coverCaption && <figcaption style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, marginTop: "12px" }}>{caseStudy.coverCaption}</figcaption>}
+        </figure>
+      )}
+
     </div>
   );
 }
