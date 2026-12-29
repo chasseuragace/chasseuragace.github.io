@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { BookingModal } from "@/components/BookingModal";
 import { S } from "@/lib/styles";
@@ -15,6 +16,7 @@ export function PageLayout({ children }: PageLayoutProps) {
     <div style={{ background: S.bgPrimary, minHeight: "100vh" }}>
       <Nav onBookClick={openBooking} />
       {typeof children === "function" ? children(openBooking) : children}
+      <Footer />
       <BookingModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );

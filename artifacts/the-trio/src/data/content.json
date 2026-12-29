@@ -96,10 +96,39 @@
     ],
     "flow": {
       "nodes": [
-        { "title": "Client Intake", "lines": ["domain context", "constraints + goals"] },
-        { "title": "AI System", "lines": ["research", "synthesis", "modeling"] },
-        { "title": "The Lead", "lines": ["strategy + direction"], "aside": { "title": "Domain Expertise", "lines": ["emergent"] } },
-        { "title": "Product", "lines": ["+ market framing"] }
+        {
+          "title": "Client Intake",
+          "lines": [
+            "domain context",
+            "constraints + goals"
+          ]
+        },
+        {
+          "title": "AI System",
+          "lines": [
+            "research",
+            "synthesis",
+            "modeling"
+          ]
+        },
+        {
+          "title": "The Lead",
+          "lines": [
+            "strategy + direction"
+          ],
+          "aside": {
+            "title": "Domain Expertise",
+            "lines": [
+              "emergent"
+            ]
+          }
+        },
+        {
+          "title": "Product",
+          "lines": [
+            "+ market framing"
+          ]
+        }
       ]
     }
   },
@@ -114,7 +143,7 @@
       {
         "id": "the-lead",
         "path": "/the-lead",
-        "navLabel": "THE LEAD",
+        "navLabel": "ABOUT ME",
         "role": "The Lead",
         "title": "System Architect",
         "plain": "I figure out what actually needs to be built — and why.",
@@ -257,7 +286,24 @@
               "url": "https://rainbowcolour.com.np/",
               "imageUrl": "/screenshots/rainbow-colour-house.png"
             }
-          ]
+          ],
+          "experience": {
+            "heading": "Engineering background",
+            "summary": "I’m Ajay Dahal, a senior software engineer based in Kathmandu, Nepal. I build mobile and web applications, with a focus on Flutter, full-stack systems and geospatial products.",
+            "roles": [
+              "Kaha / Masovison Technology · Mobile Engineer, Team Lead and Project Manager · 2023–2026",
+              "Sastodeal · Mobile Engineer · 2020–2023",
+              "Delta Tech · Flutter Developer · 2020"
+            ],
+            "skills": "My work spans mobile, full-stack, and AI systems. I build AI-assisted development tooling and have implemented Model Context Protocol infrastructure in Dart."
+          },
+          "partnership": {
+            "label": "Partnerships",
+            "heading": "Looking for an entrepreneurial partner.",
+            "body": "I’m looking to meet entrepreneurs who need a technical partner to turn a business idea into a working product. Building software has become more accessible. Reaching customers, earning their trust and selling the product are capabilities I want to develop alongside engineering.",
+            "closing": "If we have the right platform and a shared vision, I’m open to taking on the sales role myself. If you’re looking for someone to build with you and help bring the product to market, I’d like to talk.",
+            "cta": "Discuss a partnership →"
+          }
         }
       }
     ]
@@ -265,10 +311,10 @@
   "frameworks": {
     "label": "The Foundation",
     "heading": [
-      "Every claim we make",
-      "is grounded."
+      "My approach",
+      "and its influences."
     ],
-    "subheading": "We did not invent these ideas. We are the first team operating all of them simultaneously, at agentic speed.",
+    "subheading": "The methods and research that inform my work.",
     "tiles": [
       {
         "label": "Domain-Driven Design · Evans, 2003",
@@ -332,7 +378,10 @@
         "tabLabel": "Hospitality",
         "caseStudy": {
           "label": "Case Study — Hospitality",
-          "heading": ["One system,", "many venues."],
+          "heading": [
+            "One system,",
+            "many venues."
+          ],
           "items": [
             {
               "number": "01",
@@ -400,59 +449,161 @@
             "url": "https://napukhucafe.netlify.app",
             "imageUrl": "/screenshots/na-pu-khu-caf.png"
           }
-        ]
+        ],
+        "architecture": {
+          "title": "Shared hospitality template, separate brand sites",
+          "description": "A shared Next.js template builds one brand per deployment. Brand configuration supplies content, navigation, menus, imagery and themes to shared React components. The browser starts with static data and can load matching content from Firestore.",
+          "nodes": [
+            "Brand JSON + assets",
+            "Next.js static build",
+            "Per-brand Netlify site"
+          ],
+          "note": "A separate admin panel edits brand content. Publishing generates search discovery files and optimizes photos.",
+          "details": [
+            {
+              "label": "One template, independent releases",
+              "body": "A shared Next.js codebase separates page structure from brand content. A build selects one brand configuration and exports a site to its own Netlify deployment. Individual brands can release independently, while shared component changes require rebuilding affected sites."
+            },
+            {
+              "label": "Content lifecycle",
+              "body": "Brand configuration supplies navigation, menus, galleries, contact details and theme values. Shared components apply the visual identity. The browser can load current content from Firestore, with the bundled configuration as a fallback."
+            },
+            {
+              "label": "Editing and publishing",
+              "body": "A separate admin application manages Firestore brand documents. Browser content can change without rebuilding, while initial content and search metadata come from the build. Publishing updated search metadata requires rebuilding the site."
+            },
+            {
+              "label": "Onboarding and validation",
+              "body": "The brand pipeline supports research and structured content intake. Validation checks the configuration before registration. Brand-specific image collections keep assets associated with their sites."
+            },
+            {
+              "label": "Discovery and delivery",
+              "body": "Static pages include brand-specific metadata and structured data. Publishing generates a sitemap and crawler guidance, and optimizes photographs for delivery. Public sites remain lightweight while content editing stays separate."
+            }
+          ],
+          "diagram": "flowchart TD\n  subgraph Inputs[\"Brand inputs\"]\n    JSON[\"Brand JSON + images\"]\n    Registry[\"Brand registry\"]\n    JSON --> Registry\n  end\n  subgraph Build[\"Build per brand\"]\n    Registry --> Next[\"Next.js shared components\"]\n    Next --> Export[\"Static export\"]\n    Export --> SEO[\"SEO + image optimization\"]\n    SEO --> Netlify[\"Netlify brand site\"]\n  end\n  subgraph Runtime[\"Browser and content management\"]\n    Netlify --> Provider[\"Browser content layer\"]\n    Provider --> UI[\"Brand-themed UI\"]\n    Firestore[\"Firestore cafe / slug\"] -. \"optional content\" .-> Provider\n    Admin[\"Independent admin panel\"] --> Firestore\n  end\n  Registry -. \"static fallback\" .-> Provider"
+        },
+        "experience": {
+          "title": "From a conversation at Mozzo to a cafe pipeline",
+          "sections": [
+            {
+              "label": "The first conversation",
+              "body": "Mozzo was a cafe I visited regularly. I asked the owner whether he would be interested in a website. He frowned and told me he hadn’t thought about one or planned a budget. I turned my laptop toward him and showed him what I had built. He took off his glasses to look more closely and appreciated the work."
+            },
+            {
+              "label": "A relationship before a sale",
+              "body": "As a regular, I offered him the website for free. We could discuss pricing if he wanted to use the booking feature. That conversation shaped how I approached other owners I already knew."
+            },
+            {
+              "label": "Building a repeatable process",
+              "body": "I used a Google Maps scraping tool to generate leads, then ran my hospitality pipelines across more than 15 cafes. Mandaar, Na Pu Khu and Taboche followed through relationships with their owners. The shared template and brand pipeline made it practical to keep expanding."
+            },
+            {
+              "label": "From preview to ownership",
+              "body": "I then created DigitNep, the hospitality platform at digitnep.netlify.app. The hospitality sites include a claim button in the footer that points owners to DigitNep. It gives an owner who wants to claim the site and move to a paid tier a clear next step, including when they want booking features.",
+              "url": "https://digitnep.netlify.app/",
+              "linkLabel": "Visit DigitNep"
+            },
+            {
+              "label": "What I could observe",
+              "body": "Mozzo’s site is linked from its Google Maps profile and appears in Google Search. I monitored Search Console and saw encouraging traffic and search metrics, even on a Netlify subdomain. I didn’t earn revenue from these sites. The search visibility gave me a way to observe the value for the owners without claiming sales figures I couldn’t verify."
+            },
+            {
+              "label": "What I learned",
+              "body": "Showing a working site made the conversation concrete. The pipeline helped me repeat the delivery process, while search performance gave me feedback after launch. I learned to consider the owner relationship, discovery and ongoing visibility together when building a product."
+            }
+          ]
+        }
       },
       {
         "id": "client-freelance",
         "tabLabel": "Client Freelance",
         "caseStudy": {
-          "label": "Case Study — Client Freelance",
-          "heading": ["Bespoke,", "on request."],
+          "label": "Case Study — Shaligram Guru",
+          "heading": [
+            "Astrology services",
+            "in English and Nepali."
+          ],
           "items": [
             {
               "number": "01",
               "label": "Why",
-              "body": "Not every request fits a template. An enterprise services company, a spiritual information platform, and this landing page itself — each has its own domain, audience, and constraints that don't reduce to 'venue website.'"
+              "body": "Shaligram Guru brings astrology service information and appointment booking into a bilingual website. Visitors can explore services in Nepali or English."
             },
             {
               "number": "02",
               "label": "How",
-              "body": "Each build starts from the client's actual domain, not a starting template. Information architecture, content, and design are worked out case by case, from scratch."
+              "body": "I built a React application with separate features for public pages, services, bookings and administration. The booking workflow tracks appointments and their status."
             },
             {
               "number": "03",
-              "label": "Where It's Heading",
-              "body": "These stay one-off by nature — the value here isn't repeatability, it's range: proving the same execution capability holds whether the client is an enterprise, a spiritual platform, or the Lead's own product."
+              "label": "Direction",
+              "body": "The modular design keeps service content, booking rules and presentation separate. Nepali is the default language, with English available as a fallback."
             }
           ]
         },
         "projects": [
           {
-            "title": "Harshit Enterprises",
-            "description": "A professional business platform for enterprise operations and services, establishing strong digital authority.",
-            "url": "https://harshitentriprizes.netlify.app",
-            "imageUrl": "/screenshots/harshit-enterprises.png"
-          },
-          {
             "title": "Shaligram Guru",
-            "description": "A digital platform and informational presence for Shaligram Guru.",
+            "description": "A bilingual astrology services website with service discovery, appointment booking and an administrative workspace.",
             "url": "https://shaligram-guru.netlify.app",
             "imageUrl": "/screenshots/shaligram-guru.png"
-          },
-          {
-            "title": "Trio Landing — This Website",
-            "description": "The product intelligence and execution landing page. Domain-driven content, AI-assisted build pipeline, and a booking system connected to a Cloudflare Worker backend.",
-            "url": "https://chasseuragace.github.io",
-            "imageUrl": "/screenshots/trio-landing-this-website.png"
           }
-        ]
+        ],
+        "architecture": {
+          "title": "A bilingual, feature-based application",
+          "description": "The React and TypeScript application groups public pages, services, bookings and administration into separate features. Each feature separates its business rules, data access and presentation.",
+          "nodes": [
+            "Visitor interface",
+            "Feature services",
+            "Data access"
+          ],
+          "note": "The application supports interchangeable data implementations. Firebase provides authentication integration, while translated interface text and bilingual service content are managed separately.",
+          "diagram": "flowchart TD\n  subgraph UI[\"Presentation\"]\n    Public[\"Public pages\"]\n    Booking[\"Booking interface\"]\n    Admin[\"Admin workspace\"]\n    Language[\"English / Nepali interface\"]\n  end\n  subgraph Domain[\"Feature logic\"]\n    Services[\"Service operations\"]\n    Appointments[\"Booking operations\"]\n    Contracts[\"Data contracts\"]\n    Services --> Contracts\n    Appointments --> Contracts\n  end\n  Public --> Services\n  Booking --> Appointments\n  Admin --> Services\n  Admin --> Appointments\n  Language --> UI\n  Contracts --> Data[\"Data implementations\"]\n  Admin --> Auth[\"Firebase authentication\"]",
+          "details": [
+            {
+              "label": "Feature boundaries",
+              "body": "Service and booking features each contain their own business operations and data contracts. Presentation components use these operations through hooks, keeping data access separate from screens."
+            },
+            {
+              "label": "Booking lifecycle",
+              "body": "Visitors browse services and request appointments. Booking operations manage appointment records and status, while the administrative workspace provides a place to manage the service and booking experience."
+            },
+            {
+              "label": "Bilingual content",
+              "body": "Interface labels and navigation use translation resources. Service titles and descriptions carry both Nepali and English content, allowing the selected language to determine what visitors see."
+            },
+            {
+              "label": "Data and deployment",
+              "body": "Repository boundaries allow fake or real data implementations to be selected without rewriting the interface. The application includes Firebase authentication integration and is built as a static frontend for Netlify."
+            }
+          ]
+        },
+        "experience": {
+          "title": "A free-time project for my father",
+          "sections": [
+            {
+              "label": "The personal project",
+              "body": "I built Shaligram Guru for my father in my free time. The project brought astrology service information and appointment booking together in a website visitors could use in Nepali or English.",
+              "url": "https://shaligram-guru.netlify.app/",
+              "linkLabel": "Visit Shaligram Guru"
+            },
+            {
+              "label": "What I learned",
+              "body": "Working on a personal project gave me room to focus on the language experience and organize the booking and service features around clear boundaries. It reinforced the value of keeping translated content close to the people who use it."
+            }
+          ]
+        }
       },
       {
         "id": "multi-tenant",
         "tabLabel": "Multi-Tenant",
         "caseStudy": {
           "label": "Case Study — Multi-Tenant",
-          "heading": ["From a website,", "to a platform."],
+          "heading": [
+            "From a website,",
+            "to a platform."
+          ],
           "items": [
             {
               "number": "01",
@@ -478,46 +629,405 @@
             "url": "https://parlor-platform-np.netlify.app/",
             "imageUrl": "/screenshots/parlor-platform.png"
           }
-        ]
+        ],
+        "architecture": {
+          "title": "Booking platform with a Firebase data layer",
+          "description": "The React and TypeScript interface supports customer booking, parlor-owner dashboards and administration. Repositories expose booking and parlor operations through data-source interfaces, with Firebase adapters handling Firestore access.",
+          "nodes": [
+            "Customer / owner / admin UI",
+            "Repositories + interfaces",
+            "Firebase adapters → Firestore"
+          ],
+          "note": "Firebase supports the booking data layer. The separate image workflow uses Supabase storage and a Cloudflare Worker for image requests and caching. The migration from Google-hosted images remains incomplete, so some images do not display.",
+          "details": [
+            {
+              "label": "Roles and entry points",
+              "body": "Customers follow a guided booking flow. Owners manage appointments for their parlor, while platform administrators manage broader operations. Role and ownership records support the different views."
+            },
+            {
+              "label": "From UI to persistence",
+              "body": "The React interface calls booking and parlor services through a shared data boundary. Firebase handles persistence. Keeping database queries behind that boundary makes business behavior easier to test and allows a different storage implementation later."
+            },
+            {
+              "label": "Booking and owner views",
+              "body": "The booking layer supports individual appointments, parlor schedules and date ranges. Owners can view today’s appointments and separate pending from confirmed bookings."
+            },
+            {
+              "label": "Service configuration",
+              "body": "A shared service catalogue provides common definitions. The platform combines these with each parlor’s availability and price overrides before presenting choices to customers."
+            },
+            {
+              "label": "Tenant operations",
+              "body": "Staff, roles, ownership, enrollment and analytics have their own data operations. Queries are scoped to the relevant parlor, with database rules providing access control alongside role-aware screens."
+            },
+            {
+              "label": "Design tradeoff",
+              "body": "The data boundary isolates Firebase-specific behavior. Replacing storage would still require new queries and access rules, while booking and service logic could largely remain intact."
+            },
+            {
+              "label": "Image delivery",
+              "body": "A separate image service uses Cloudflare for API handling and caching, with Supabase as image storage. The planned migration from Google-hosted images was not completed, so the current platform does not display those images."
+            }
+          ],
+          "diagram": "flowchart TD\n  subgraph Clients[\"Staff and customer interfaces\"]\n    C[\"Customer booking\"]\n    O[\"Owner dashboard\"]\n    A[\"Platform administration\"]\n  end\n  subgraph App[\"Netlify-hosted application\"]\n    UI[\"React interface\"]\n    Repo[\"Booking and parlor services\"]\n    UI --> Repo\n  end\n  C --> UI\n  O --> UI\n  A --> UI\n  Repo --> Firebase[\"Firebase data and authentication\"]\n  UI --> Worker[\"Cloudflare image API and cache\"]\n  Worker --> Storage[\"Supabase image storage\"]"
+        },
+        "experience": {
+          "title": "Building a booking platform for women business owners",
+          "sections": [
+            {
+              "label": "The starting point",
+              "body": "I built the booking platform as a first step toward supporting women running beauty businesses through Instagram and TikTok. I wanted their customers to be able to browse services and book appointments through a dedicated experience."
+            },
+            {
+              "label": "Studying the booking journey",
+              "body": "I studied Fresha closely to understand how service discovery and appointment booking could work. That research informed the customer flow and the owner’s view of appointments."
+            },
+            {
+              "label": "A difficult feedback cycle",
+              "body": "I reached out to a friend for feedback and contacted several businesses through Instagram and Facebook. The responses were limited. The owners I approached were comfortable with their existing routines and showed little interest in adopting another platform. The lack of response affected my confidence in the idea."
+            },
+            {
+              "label": "Keeping infrastructure affordable",
+              "body": "I chose Netlify for hosting and Firebase for application data to keep costs low. The platform also needed images, so I used Supabase for image storage and a Cloudflare Worker for image APIs and caching."
+            },
+            {
+              "label": "Where it stands today",
+              "body": "I’m not actively maintaining the platform. Images are currently missing because I did not complete the migration from Google-hosted images to Supabase. That leaves part of the intended image workflow incomplete."
+            },
+            {
+              "label": "What I learned",
+              "body": "The project taught me how much adoption depends on the routines owners already trust. A useful booking flow still needs a convincing reason for an owner to change how they handle appointments. Earlier feedback on that transition would have helped me test the idea before investing as much in the platform."
+            }
+          ]
+        }
       },
-     
-{
-  "id": "end-to-end",
-  "tabLabel": "End-to-End",
-  "caseStudy": {
-    "label": "Case Study — End-to-End",
-    "heading": [
-      "From uncertainty to operational clarity,"
-    ],
-    "items": [
       {
-        "number": "01",
-        "label": "Why",
-        "body": "Multi-outlet retailers in Biratnagar often rely on phone calls, spreadsheets, and manual reconciliation to understand sales, stock, and store performance. As more outlets are added, inventory transfers, procurement, staff permissions, discounts, and IRD compliance become difficult to coordinate, leaving owners with delayed decisions instead of real-time visibility."
+        "id": "end-to-end",
+        "tabLabel": "Retail Systems",
+        "caseStudy": {
+          "label": "Case Study — End-to-End",
+          "heading": [
+            "From uncertainty to operational clarity,"
+          ],
+          "items": [
+            {
+              "number": "01",
+              "label": "Why",
+              "body": "Multi-outlet retailers in Biratnagar often rely on phone calls, spreadsheets, and manual reconciliation to understand sales, stock, and store performance. As more outlets are added, inventory transfers, procurement, staff permissions, discounts, and IRD compliance become difficult to coordinate, leaving owners with delayed decisions instead of real-time visibility."
+            },
+            {
+              "number": "02",
+              "label": "How",
+              "body": "Built as a single retail management platform serving every outlet from one system. Cashiers use a streamlined POS terminal, managers oversee procurement and stock transfers, warehouse teams handle inventory movement, accountants work from an append-only financial ledger, and owners monitor every store through a live dashboard. Role-based access, approval workflows, inventory validation, discount controls, audit trails, and IRD-ready operations keep every part of the business connected."
+            },
+            {
+              "number": "03",
+              "label": "Where It's Heading",
+              "body": "This represents the future of retail software—moving beyond standalone POS systems into complete operational platforms where sales, inventory, finance, compliance, and decision-making operate from a single source of truth across every outlet."
+            }
+          ]
+        },
+        "projects": [
+          {
+            "title": "Caliber Retail Management",
+            "description": "A multi-outlet retail management platform that gives business owners complete visibility across every store. It combines POS, inventory, procurement, stock transfers, role-based access, approval workflows, discount management, audit trails, financial reporting, and IRD-ready operations into one unified system.",
+            "url": "https://retail-268.netlify.app/",
+            "imageUrl": "/screenshots/retail.png"
+          }
+        ],
+        "architecture": {
+          "title": "Multi-outlet retail operations platform",
+          "description": "A Next.js and TypeScript application connects POS, inventory, procurement, transfers and finance. Client repositories use interfaces and dependency injection; HTTP adapters call API routes. Server-side services and stores handle business rules and persistence.",
+          "nodes": [
+            "POS / operations UI",
+            "Next.js API + business rules",
+            "PostgREST / PostgreSQL or MongoDB"
+          ],
+          "note": "The deployment selects the server storage implementation. Fiscal workflows and audit records support Nepal’s reporting requirements. Server-side sales synchronization supports safe retries, while the offline client queue remains deferred.",
+          "details": [
+            {
+              "label": "Operational boundaries",
+              "body": "The platform connects POS, inventory, procurement, transfers and finance across outlets. Sales and returns affect stock and financial records. Transfers move stock through request, dispatch and receive stages, with server-side validation at each step."
+            },
+            {
+              "label": "Client and API separation",
+              "body": "The interface uses a consistent set of repository operations. A dependency layer selects demo or HTTP implementations. The server handles business rules and persistence through its own services and stores."
+            },
+            {
+              "label": "Persistence choices",
+              "body": "The server supports PostgreSQL through PostgREST or MongoDB, selected through deployment configuration. Database-specific queries stay in separate implementations. The fiscal module uses PostgreSQL independently of the main storage choice."
+            },
+            {
+              "label": "Access and audit",
+              "body": "Shared role permissions inform both interface controls and server access checks. Location access and approval policies constrain actions across outlets. Audit and ledger records support review of stock and financial changes."
+            },
+            {
+              "label": "Fiscal lifecycle",
+              "body": "Fiscal issuance, credit notes and electronic billing integration support Nepal’s reporting requirements. Fiscal states and reconciliation records track processing outcomes. A reconciliation gap remains documented in the implementation."
+            },
+            {
+              "label": "Reliability and limits",
+              "body": "Sales synchronization uses unique client references to prevent duplicate processing on retries and can report mixed batch outcomes. The server supports synchronization, while the offline client queue remains deferred."
+            }
+          ],
+          "diagram": "flowchart TD\n  subgraph Client[\"Client application\"]\n    UI[\"POS / inventory / finance\"]\n    Ports[\"Repository interfaces\"]\n    HTTP[\"HTTP adapters + API client\"]\n    UI --> Ports --> HTTP\n  end\n  subgraph Server[\"Next.js server\"]\n    Routes[\"API routes + role guards\"]\n    Logic[\"Business rules + approvals\"]\n    Stores[\"Server store container\"]\n    Routes --> Logic --> Stores\n    Fiscal[\"IRD fiscal module\"]\n    Routes --> Fiscal\n  end\n  HTTP --> Routes\n  Stores --> PG[\"PostgREST / PostgreSQL\"]\n  Stores --> Mongo[\"MongoDB\"]\n  Fiscal --> FiscalDB[\"Fiscal PostgreSQL\"]\n  Fiscal --> CBMS[\"CBMS integration\"]"
+        },
+        "experience": {
+          "title": "A retail system shaped by a conversation in Biratnagar",
+          "sections": [
+            {
+              "label": "The business need",
+              "body": "I spoke with the owner of Caliber in Biratnagar about the systems the business needed. I could build the operational platform, and the conversation gave me a concrete retail setting for the work."
+            },
+            {
+              "label": "The registration barrier",
+              "body": "Caliber needed an IRD-registered system as a VAT-registered business. I do not own a registered software company, so I could not register the software through a company of my own. Without that registration, I could not secure their commitment to use it."
+            },
+            {
+              "label": "The work I am proud of",
+              "body": "I designed the retail workflows, role-based access controls and responsive interfaces. The system connects sales, stock, transfers, procurement and finance across outlets. I own the product and architectural decisions behind these flows."
+            },
+            {
+              "label": "Two storage options",
+              "body": "I designed the platform with ports and separate adapters for PostgreSQL and MongoDB. MongoDB Atlas gave me a low-cost way to host the demo on its free tier. The demo can feel slow, and the MongoDB-backed setup reflects that hosting choice."
+            },
+            {
+              "label": "Demo and current status",
+              "body": "I did not take the system into live business use after the registration conversation stalled. The demo remains available to explore. The fiscal workflows were designed toward IRD requirements, and formal registration remains outstanding.",
+              "url": "https://retail-268.netlify.app/",
+              "linkLabel": "Explore the retail demo"
+            },
+            {
+              "label": "Available for a software partner",
+              "body": "I am open to selling the project to an interested software company. My indicative asking range is NPR 4–6 lakh. A partner could evaluate the system and the remaining registration work before discussing a transfer."
+            }
+          ]
+        }
       },
       {
-        "number": "02",
-        "label": "How",
-        "body": "Built as a single retail management platform serving every outlet from one system. Cashiers use a streamlined POS terminal, managers oversee procurement and stock transfers, warehouse teams handle inventory movement, accountants work from an append-only financial ledger, and owners monitor every store through a live dashboard. Role-based access, approval workflows, inventory validation, discount controls, audit trails, and IRD-ready operations keep every part of the business connected."
+        "id": "cafe-owners",
+        "tabLabel": "Cafe Owner's",
+        "caseStudy": {
+          "label": "Case Study — Cafe Owner's",
+          "heading": [
+            "From a cafe visit",
+            "to daily operations."
+          ],
+          "items": [
+            {
+              "number": "01",
+              "label": "Why",
+              "body": "Cafe staff need to coordinate table visits, orders, preparation and settlement throughout a shift. Mandaar provides an internal operations workspace for reception and managers, alongside a phone-friendly waiter portal."
+            },
+            {
+              "number": "02",
+              "label": "How",
+              "body": "Waiters submit orders against visits. Reception reviews and dispatches them, sending Kitchen items to a printer and Bar items to a digital queue. Settlement records itemized charges, discounts and split payments or credit."
+            },
+            {
+              "number": "03",
+              "label": "Direction",
+              "body": "The system is designed to run on the cafe’s local network. Managers reconcile cash and close the business day after unresolved work is addressed. Cafe-specific menus, recipes, stock and tables are configured through catalogue import."
+            }
+          ]
+        },
+        "projects": [],
+        "architecture": {
+          "title": "Local operations with a scoped MCP interface",
+          "description": "The Mandaar worktree extends the LAN operations platform with an optional Model Context Protocol (MCP) interface. Staff applications and authorized AI clients reach the same business services through separate interfaces. PostgreSQL remains the source of truth.",
+          "nodes": [
+            "Staff devices",
+            "Local API",
+            "PostgreSQL"
+          ],
+          "note": "The MCP integration is implemented in the worktree. MCP and write access are separately enabled. Client connectivity, LAN certificate trust and production rollout still require deployment validation.",
+          "diagram": "flowchart TD\n  subgraph Staff[\"Staff interfaces\"]\n    W[\"Waiter portal\"]\n    O[\"Operations workspace\"]\n  end\n  subgraph Agent[\"Configured AI client\"]\n    P[\"Cafe Operations persona\"]\n    T[\"Scoped staff token\"]\n    P --> T\n  end\n  subgraph Host[\"Cafe host · local HTTPS\"]\n    C[\"Caddy gateway\"]\n    API[\"NestJS application API\"]\n    MCP[\"MCP Streamable HTTP\"]\n    Gate[\"Host / Origin + token checks\"]\n    Read[\"Role-scoped read tools\"]\n    Write[\"Optional write registry\"]\n    Services[\"Operational services\"]\n    DB[(\"PostgreSQL\")]\n    Print[\"Print worker\"]\n    Backup[\"Backup worker\"]\n    C --> API --> Services\n    C --> MCP --> Gate\n    Gate --> Read --> Services\n    Gate --> Write --> Services\n    Services --> DB\n    Print --> DB\n    Backup --> DB\n  end\n  W --> C\n  O --> C\n  T --> C\n  Print --> Printer[\"Kitchen printer\"]\n  Backup --> Local[\"Encrypted local backups\"]",
+          "details": [
+            {
+              "label": "Staff interfaces",
+              "body": "The waiter portal handles menu browsing, visits and order submission. Reception and managers review orders, settle visits, manage stock and cash, and inspect reports. The API enforces role permissions."
+            },
+            {
+              "label": "Order lifecycle",
+              "body": "Pending edits and post-dispatch changes follow different paths. Approved Kitchen lines create durable print work, while Bar lines enter a digital queue. Preparation and settlement are separate states."
+            },
+            {
+              "label": "Reliability on the LAN",
+              "body": "The API owns transaction rules and persistent state. Unique operation references and version checks protect retried or contested writes. Staff can resolve uncertain printer outcomes while preserving order history."
+            },
+            {
+              "label": "Deployment and recovery",
+              "body": "A local HTTPS gateway serves staff devices. PostgreSQL uses persistent storage, and a backup worker creates encrypted local backups. Remote synchronization can wait for connectivity. Host, printer and restore checks remain important before rollout."
+            },
+            {
+              "label": "Configuration and scope",
+              "body": "Catalogue imports supply products, inventory, recipes and optional tables for each cafe. The system supports internal operations and excludes customer tax invoicing."
+            },
+            {
+              "label": "MCP configuration and identity",
+              "body": "The optional HTTPS integration uses explicit host and origin allowlists. Named, expiring staff tokens carry selected permissions and are checked against the current staff role. Revocation and changes to staff authority invalidate access."
+            },
+            {
+              "label": "Read tools and context",
+              "body": "A curated set of 22 read tools covers visits, menus, queues, stock and permitted reports. The server validates requests and filters tools by role and token scope. The assistant uses current records, business dates and exact units."
+            },
+            {
+              "label": "Controlled operational writes",
+              "body": "Operational changes require a separate enablement step and authorized permissions. Each request carries a unique operation key and current versions or snapshots where needed. The server rechecks authority inside the transaction and records an audit event. Retrying the same request key protects against duplicate changes."
+            },
+            {
+              "label": "Approval and scope boundaries",
+              "body": "The connected client owns approval of tool calls. The assistant explains targets, quantities and effects before requesting approval. Eligible orders, restocking and print recovery are supported. Settlement, refunds, credit, business-day closure and staff administration remain outside the integration."
+            },
+            {
+              "label": "Integration and verification",
+              "body": "The integration includes a tool catalogue, write controls, assistant guidance and database regression tests for scope, revocation, retries and stale state. A disposable TLS environment was tested. The selected client and production LAN rollout still need verification."
+            }
+          ]
+        },
+        "experience": {
+          "title": "Building Mandaar around a friend’s cafe",
+          "sections": [
+            {
+              "label": "Starting with the owner",
+              "body": "Mandaar is a project I’m building for a friend’s cafe. I sat down with him to talk through the problems he faced during daily operations. Those conversations shaped the scope and the prototype I put together for him to review."
+            },
+            {
+              "label": "From prototype to implementation",
+              "body": "I implemented the agreed scope on my own. The work covers the staff workflows we discussed, from taking orders and coordinating preparation to settlement, stock and daily operations."
+            },
+            {
+              "label": "Completing the work",
+              "body": "I don’t yet know whether I’ll be paid for the project. I still wanted to complete the agreed work and see the design through to a working system."
+            },
+            {
+              "label": "Extending it with MCP",
+              "body": "Beyond the agreed scope, I added an optional Model Context Protocol integration. The goal is for cafe staff to use a compatible client, such as ChatGPT or Claude desktop, to ask about day-to-day operations and assist with permitted tasks. The integration uses scoped access and controlled operational tools. Client connectivity and production rollout still need validation."
+            },
+            {
+              "label": "What I learned",
+              "body": "Working directly with the owner helped me connect each screen to a real operational problem. Building the prototype first gave us a way to discuss the workflow before I implemented it. The MCP extension pushed me to think about how staff authority and approval should carry through to an assistant."
+            }
+          ]
+        }
       },
       {
-        "number": "03",
-        "label": "Where It's Heading",
-        "body": "This represents the future of retail software—moving beyond standalone POS systems into complete operational platforms where sales, inventory, finance, compliance, and decision-making operate from a single source of truth across every outlet."
+        "id": "ecommerce",
+        "tabLabel": "E-commerce",
+        "caseStudy": {
+          "label": "Case Study — E-commerce",
+          "heading": [
+            "From product discovery",
+            "to order operations."
+          ],
+          "items": [
+            {
+              "number": "01",
+              "label": "Why",
+              "body": "An online store needs a coordinated shopper experience and an operational workspace. Product availability, variants, payments and order status must stay consistent as customers and staff act on the same catalogue."
+            },
+            {
+              "number": "02",
+              "label": "How",
+              "body": "The storefront supports browsing, checkout and tracking, while the admin workspace manages products, stock and orders. A local Instagram catalogue tool helps staff turn selected posts into reviewed draft imports. A separate generator packages branded static storefront demos."
+            },
+            {
+              "number": "03",
+              "label": "Direction",
+              "body": "Keep catalogue preparation, live commerce and demo delivery connected through clear handoffs. Staff review imported products before publication, and demos use sample data without changing live inventory or orders."
+            }
+          ]
+        },
+        "projects": [],
+        "architecture": {
+          "title": "Storefront and admin around a shared commerce API",
+          "description": "The live commerce system connects a React storefront and admin workspace to a Node.js API and PostgreSQL. Two separate preparation workflows support catalogue intake from Instagram and generation of branded static demos.",
+          "nodes": [
+            "Storefront and admin",
+            "Commerce API",
+            "PostgreSQL"
+          ],
+          "note": "The scraper and demo generator run separately from the live storefront. Imports pass through admin validation. Static demos use packaged catalogue data and browser-local orders.",
+          "diagram": "flowchart TD\n  subgraph Intake[\"Local catalogue preparation\"]\n    IG[\"Instagram profile\"]\n    UI[\"Scraper browser UI\"]\n    Scrape[\"Profile and media collection\"]\n    Curate[\"Assisted product curation\"]\n    ZIP[\"Draft catalogue ZIP\"]\n    IG --> Scrape\n    UI --> Scrape --> Curate --> ZIP\n  end\n  subgraph Live[\"Live commerce\"]\n    Admin[\"Admin workspace\"]\n    Shop[\"Shopper storefront\"]\n    API[\"Commerce API\"]\n    Orders[\"Order and payment workflows\"]\n    DB[(\"PostgreSQL\")]\n    Images[\"Persistent images\"]\n    Admin --> API\n    Shop --> API\n    API --> Orders --> DB\n    API --> DB\n    API --> Images\n  end\n  ZIP -->|\"Staff review and import\"| Admin\n  subgraph Demo[\"Independent demo generation\"]\n    Brand[\"Brand assets and settings\"]\n    Generator[\"Demo generator\"]\n    Static[\"Static storefront bundle\"]\n    Local[\"Browser-local demo orders\"]\n    Generator --> Static --> Local\n    Brand --> Generator\n  end\n  ZIP --> Generator",
+          "details": [
+            {
+              "label": "Shopper journey",
+              "body": "The storefront supports nested categories, search, sorting and stock filters. Product detail views present colour and size variants with product-level pricing. Order tracking gives customers a view of their order progress."
+            },
+            {
+              "label": "Operational workspace",
+              "body": "The admin application manages products, collections, inventory, orders and store settings. Feature boundaries separate presentation, state, business actions and data access so changes to a workflow can be traced across layers."
+            },
+            {
+              "label": "Order and inventory consistency",
+              "body": "The backend validates order and stock changes and uses transactional database operations for critical writes. This keeps order state and inventory changes coordinated when staff update orders or process cancellations."
+            },
+            {
+              "label": "Payment lifecycle",
+              "body": "Online eSewa payments are signed by the server and checked against the provider’s transaction status before payment is recorded or stock changes. In QR mode, staff verify receipt and record payment in the admin workspace."
+            },
+            {
+              "label": "Identity and assets",
+              "body": "The API manages authentication and verifies staff roles for administrative actions. Product images live in persistent storage, with public access limited to published content. Database references and image backups need to remain consistent."
+            },
+            {
+              "label": "Delivery and rebranding",
+              "body": "The storefront can be built as static assets served by a lightweight web server, while the API and database run separately. Branding and catalogue import workflows support preparing additional stores. A standalone static demo has separate limitations from the live commerce workflow."
+            },
+            {
+              "label": "Instagram catalogue workspace",
+              "body": "A local browser interface guides staff through profile collection, post fetching and ZIP generation. It shows progress and keeps the current job available across page refreshes while the local application is running. Media and exports stay on the local machine."
+            },
+            {
+              "label": "Assisted curation and review",
+              "body": "The curation process groups posts into candidate products and proposes descriptions, categories and supported variants. Caption batches can be shared with configured language-model providers. Image-assisted caption review is a separate step. Draft exports require staff to confirm prices, variants and stock before publication."
+            },
+            {
+              "label": "Catalogue handoff",
+              "body": "The scraper produces a draft ZIP and a curation report. Staff upload the ZIP through the admin import workflow, where the API validates product records and manages database writes. The scraper has no direct database access."
+            },
+            {
+              "label": "Branded demo generation",
+              "body": "The generator combines a catalogue ZIP, brand settings, logo and favicon into a separate storefront workspace. Optional collections and stock overrides shape the demo. Product imagery is optimized for cards and detail views, and sample stock is assigned for preview."
+            },
+            {
+              "label": "Safe demo delivery",
+              "body": "The generated storefront uses packaged data and keeps demo orders in the browser. A static build can be packaged for manual hosting. The generator preserves the source catalogue and records generation choices, while the live storefront continues to use the commerce API."
+            }
+          ]
+        },
+        "experience": {
+          "title": "From a Kafal demo to a reusable commerce toolkit",
+          "sections": [
+            {
+              "label": "A store I knew",
+              "body": "Kafal is a friend’s clothing store in Biratnagar. I built a storefront demo to show how the business could present its catalogue and handle online shopping. Seeing the concept working gave us something concrete to discuss.",
+              "url": "https://www.instagram.com/kafalstore/",
+              "linkLabel": "Kafal on Instagram"
+            },
+            {
+              "label": "The pricing conversation",
+              "body": "When I presented the price of NPR 60,000, my friend decided not to proceed. The demo helped explain the product, but we did not reach an agreement on the cost."
+            },
+            {
+              "label": "Outreach beyond Kafal",
+              "body": "I contacted other clothing businesses operating through Instagram. Responses were limited, much like my experience reaching out to beauty businesses for the booking platform. I learned how difficult it can be to start a business conversation through social messages alone."
+            },
+            {
+              "label": "Building a repeatable workflow",
+              "body": "The work left me with a local Instagram catalogue tool and browser interface for collecting posts, reviewing assisted product suggestions and exporting draft catalogue data. I can use that workflow to prepare a store’s products for review and import."
+            },
+            {
+              "label": "What I can offer now",
+              "body": "The storefront, admin workspace and branded demo generator form a reusable commerce system. I can prepare a tailored demo for clothing stores and similar Instagram-based businesses, then configure the catalogue, branding and operational workflows for a live deployment. Pricing, product data and publication still need owner agreement."
+            },
+            {
+              "label": "What I learned",
+              "body": "A reusable pipeline makes it easier to demonstrate the value of a store early. I still need to establish the owner’s budget and priorities before committing to a full build."
+            }
+          ]
+        }
       }
-    ]
-  },
-  "projects": [
-    {
-      "title": "Caliber Retail Management",
-      "description": "A multi-outlet retail management platform that gives business owners complete visibility across every store. It combines POS, inventory, procurement, stock transfers, role-based access, approval workflows, discount management, audit trails, financial reporting, and IRD-ready operations into one unified system.",
-      "url": "https://retail-268.netlify.app/",
-      "imageUrl": "/screenshots/retail.png"
-    }
-  ]
-}
-
-
     ]
   },
   "cta": {
@@ -544,6 +1054,20 @@
     "wordmark": "THE LEAD",
     "subtitle": "Product Strategy & Execution",
     "cta": "Book a Session →",
-    "copyright": "© 2026 The Lead · Built around a clear product direction"
+    "copyright": "© 2026 The Lead · Built around a clear product direction",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/chasseuragace/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/chasseuragace"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/chasseuragace/"
+      }
+    ]
   }
 }

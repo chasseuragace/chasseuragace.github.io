@@ -83,7 +83,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
   const inputStyle: React.CSSProperties = {
     background: "#0A0A0A",
     border: "1px solid #222222",
-    color: "#F0EDE6",
+    color: "#C5BFB3",
     fontFamily: "'DM Mono', monospace",
     fontSize: "14px",
     padding: "12px 16px",
@@ -98,7 +98,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
     fontSize: "11px",
     letterSpacing: "0.12em",
     textTransform: "uppercase" as const,
-    color: "#888880",
+    color: "#9A958B",
     display: "block",
     marginBottom: "8px",
   };
@@ -119,9 +119,9 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
     fontSize: "13px",
     padding: "10px 16px",
     border: "1px solid",
-    borderColor: errored ? "#8B3A3A" : selected ? "#C8A96E" : "#222222",
-    background: selected ? "#C8A96E" : "#0A0A0A",
-    color: selected ? "#0A0A0A" : "#F0EDE6",
+    borderColor: errored ? "#8B3A3A" : selected ? "#B39A6D" : "#222222",
+    background: selected ? "#B39A6D" : "#0A0A0A",
+    color: selected ? "#0A0A0A" : "#C5BFB3",
     cursor: "pointer",
     transition: "all 200ms ease",
   });
@@ -180,7 +180,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                 right: "24px",
                 background: "none",
                 border: "none",
-                color: "#888880",
+                color: "#9A958B",
                 fontFamily: "'DM Mono', monospace",
                 fontSize: "18px",
                 cursor: "pointer",
@@ -195,7 +195,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
               style={{
                 fontFamily: "'DM Serif Display', serif",
                 fontSize: "28px",
-                color: "#F0EDE6",
+                color: "#C5BFB3",
                 marginBottom: "12px",
                 lineHeight: 1.15,
               }}
@@ -209,12 +209,12 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                 animate={{ opacity: 1, y: 0 }}
                 style={{
                   fontFamily: "'DM Mono', monospace",
-                  color: "#888880",
+                  color: "#9A958B",
                   fontSize: "14px",
                   lineHeight: 1.75,
                 }}
               >
-                <p style={{ color: "#C8A96E", marginBottom: "12px" }}>Context received.</p>
+                <p style={{ color: "#B39A6D", marginBottom: "12px" }}>Context received.</p>
                 <p>{content.modal.confirmMessage}</p>
               </motion.div>
             ) : (
@@ -223,7 +223,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                   style={{
                     fontFamily: "'DM Mono', monospace",
                     fontSize: "12px",
-                    color: "#888880",
+                    color: "#9A958B",
                     marginBottom: "28px",
                     lineHeight: 1.6,
                   }}
@@ -242,7 +242,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                         firstInputRef.current = e;
                       }}
                       style={{ ...inputStyle, borderColor: errors.name ? "#8B3A3A" : "#222222" }}
-                      onFocus={(e) => { e.currentTarget.style.borderColor = "#C8A96E"; }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = "#B39A6D"; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = errors.name ? "#8B3A3A" : "#222222"; }}
                     />
                     {errors.name && (
@@ -262,7 +262,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                         pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Valid email required" }
                       })}
                       style={{ ...inputStyle, borderColor: errors.email ? "#8B3A3A" : "#222222" }}
-                      onFocus={(e) => { e.currentTarget.style.borderColor = "#C8A96E"; }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = "#B39A6D"; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = errors.email ? "#8B3A3A" : "#222222"; }}
                     />
                     {errors.email && (
@@ -280,7 +280,7 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                       placeholder="e.g. I want a website for my cafe…"
                       {...register("context", { required: "Context is required" })}
                       style={{ ...inputStyle, resize: "vertical", borderColor: errors.context ? "#8B3A3A" : "#222222" }}
-                      onFocus={(e) => { e.currentTarget.style.borderColor = "#C8A96E"; }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = "#B39A6D"; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = errors.context ? "#8B3A3A" : "#222222"; }}
                     />
                     {errors.context && (
@@ -319,8 +319,8 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                     type="submit"
                     disabled={isSubmitting}
                     style={{
-                      background: isSubmitting ? "#3A3A35" : "#C8A96E",
-                      color: isSubmitting ? "#888880" : "#0A0A0A",
+                      background: isSubmitting ? "#3A3A35" : "#B39A6D",
+                      color: isSubmitting ? "#9A958B" : "#0A0A0A",
                       border: "none",
                       fontFamily: "'DM Mono', monospace",
                       fontSize: "14px",
@@ -331,8 +331,8 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
                       letterSpacing: "0.04em",
                       opacity: isSubmitting ? 0.7 : 1,
                     }}
-                    onMouseEnter={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "#7A6340"; e.currentTarget.style.color = "#F0EDE6"; } }}
-                    onMouseLeave={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "#C8A96E"; e.currentTarget.style.color = "#0A0A0A"; } }}
+                    onMouseEnter={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "#7A6340"; e.currentTarget.style.color = "#C5BFB3"; } }}
+                    onMouseLeave={(e) => { if (!isSubmitting) { e.currentTarget.style.background = "#B39A6D"; e.currentTarget.style.color = "#0A0A0A"; } }}
                   >
                     {isSubmitting ? "Sending…" : content.modal.submitButton}
                   </button>

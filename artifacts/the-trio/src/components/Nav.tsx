@@ -70,7 +70,7 @@ export function Nav({ onBookClick }: NavProps) {
           style={{
             fontFamily: "'DM Serif Display', serif",
             fontSize: "18px",
-            color: "#F0EDE6",
+            color: "#C5BFB3",
             letterSpacing: "0.02em",
             textDecoration: "none",
             cursor: "pointer",
@@ -88,18 +88,18 @@ export function Nav({ onBookClick }: NavProps) {
               style={{
                 fontFamily: "'DM Mono', monospace",
                 fontSize: "12px",
-                color: location.startsWith(link.href) ? "#C8A96E" : "#888880",
+                color: location.startsWith(link.href) ? "#B39A6D" : "#9A958B",
                 textDecoration: "none",
                 cursor: "pointer",
                 transition: "color 200ms ease",
                 letterSpacing: "0.06em",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#C8A96E";
+                e.currentTarget.style.color = "#B39A6D";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color =
-                  location.startsWith(link.href) ? "#C8A96E" : "#888880";
+                  location.startsWith(link.href) ? "#B39A6D" : "#9A958B";
               }}
             >
               {link.label}
@@ -109,9 +109,9 @@ export function Nav({ onBookClick }: NavProps) {
           <button
             onClick={onBookClick}
             style={{
-              border: "1px solid #C8A96E",
+              border: "1px solid #B39A6D",
               background: "transparent",
-              color: "#C8A96E",
+              color: "#B39A6D",
               fontFamily: "'DM Mono', monospace",
               fontSize: "12px",
               padding: "8px 20px",
@@ -120,12 +120,12 @@ export function Nav({ onBookClick }: NavProps) {
               letterSpacing: "0.06em",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "#C8A96E";
+              e.currentTarget.style.background = "#B39A6D";
               e.currentTarget.style.color = "#0A0A0A";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.color = "#C8A96E";
+              e.currentTarget.style.color = "#B39A6D";
             }}
           >
             {content.nav.cta}
@@ -152,7 +152,7 @@ export function Nav({ onBookClick }: NavProps) {
               display: "block",
               width: "20px",
               height: "1.5px",
-              background: "#F0EDE6",
+              background: "#C5BFB3",
               transition: "transform 200ms ease, opacity 200ms ease",
               transform: menuOpen ? "rotate(45deg) translate(4px, 4px)" : "none",
             }}
@@ -162,7 +162,7 @@ export function Nav({ onBookClick }: NavProps) {
               display: "block",
               width: "20px",
               height: "1.5px",
-              background: "#F0EDE6",
+              background: "#C5BFB3",
               transition: "opacity 200ms ease",
               opacity: menuOpen ? 0 : 1,
             }}
@@ -172,7 +172,7 @@ export function Nav({ onBookClick }: NavProps) {
               display: "block",
               width: "20px",
               height: "1.5px",
-              background: "#F0EDE6",
+              background: "#C5BFB3",
               transition: "transform 200ms ease, opacity 200ms ease",
               transform: menuOpen ? "rotate(-45deg) translate(4px, -4px)" : "none",
             }}
@@ -215,7 +215,7 @@ export function Nav({ onBookClick }: NavProps) {
                 style={{
                   fontFamily: "'DM Mono', monospace",
                   fontSize: "14px",
-                  color: location.startsWith(link.href) ? "#C8A96E" : "#888880",
+                  color: location.startsWith(link.href) ? "#B39A6D" : "#9A958B",
                   textDecoration: "none",
                   padding: "16px 0",
                   borderBottom: "1px solid #222222",
@@ -236,9 +236,9 @@ export function Nav({ onBookClick }: NavProps) {
                 onBookClick();
               }}
               style={{
-                border: "1px solid #C8A96E",
+                border: "1px solid #B39A6D",
                 background: "transparent",
-                color: "#C8A96E",
+                color: "#B39A6D",
                 fontFamily: "'DM Mono', monospace",
                 fontSize: "14px",
                 padding: "16px 24px",

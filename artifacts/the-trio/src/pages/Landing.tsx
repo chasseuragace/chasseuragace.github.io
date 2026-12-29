@@ -111,8 +111,8 @@ function HeroSection({ onBookClick }: { onBookClick: () => void }) {
             onClick={onBookClick}
             style={{
               background: "transparent",
-              border: "1px solid #C8A96E",
-              color: "#C8A96E",
+              border: "1px solid #B39A6D",
+              color: "#B39A6D",
               fontFamily: S.mono,
               fontSize: "14px",
               padding: "14px 32px",
@@ -120,8 +120,8 @@ function HeroSection({ onBookClick }: { onBookClick: () => void }) {
               transition: "all 200ms ease",
               letterSpacing: "0.04em",
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "#C8A96E"; e.currentTarget.style.color = "#0A0A0A"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#C8A96E"; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = "#B39A6D"; e.currentTarget.style.color = "#0A0A0A"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#B39A6D"; }}
           >
             {content.hero.cta1}
           </button>
@@ -812,46 +812,6 @@ function CTASection({ onBookClick }: { onBookClick: () => void }) {
   );
 }
 
-function Footer() {
-  return (
-    <footer
-      style={{
-        background: S.bgPrimary,
-        borderTop: `1px solid ${S.bgBorder}`,
-        padding: `48px ${PAD}`,
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "24px",
-          flexWrap: "wrap",
-          gap: "20px",
-        }}
-        className="footer-row"
-      >
-        <span style={{ fontFamily: S.serif, fontSize: "18px", color: S.textPrimary }}>
-          {content.footer.wordmark}
-        </span>
-
-        <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.textGhost, textAlign: "center" }}>
-          {content.footer.subtitle}
-        </p>
-      </div>
-
-      <div style={{ height: "1px", background: S.bgBorder, maxWidth: "1200px", margin: "0 auto 20px" }} />
-
-      <p style={{ fontFamily: S.mono, fontSize: "11px", color: S.textGhost, textAlign: "center" }}>
-        {content.footer.copyright}
-      </p>
-    </footer>
-  );
-}
-
 export default function Landing() {
   return (
     <PageLayout>
@@ -861,12 +821,10 @@ export default function Landing() {
             <HeroSection onBookClick={openBooking} />
             <ProblemSection />
             <ProcessSection />
-            <SystemSection />
             <TrioSection onBookClick={openBooking} />
             <FrameworksSection />
             <CTASection onBookClick={openBooking} />
           </main>
-          <Footer />
         </>
       )}
     </PageLayout>

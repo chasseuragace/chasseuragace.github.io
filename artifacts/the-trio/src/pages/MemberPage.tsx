@@ -646,6 +646,68 @@ function ClosingSection({ page }: { page: Page }) {
   );
 }
 
+function ExperienceSection({ experience }: { experience: { heading: string; summary: string; roles: string[]; skills: string } }) {
+  return (
+    <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
+      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+        <ScrollReveal>
+          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>
+            Experience
+          </p>
+          <h2 style={{ fontFamily: S.serif, color: S.textPrimary, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.15, marginBottom: "24px" }}>
+            {experience.heading}
+          </h2>
+          <p style={{ color: S.textSecondary, fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, maxWidth: "700px", marginBottom: "64px" }}>
+            {experience.summary}
+          </p>
+        </ScrollReveal>
+        <div className="experience-layout">
+          <ScrollReveal>
+            <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "20px" }}>Career</p>
+            {experience.roles.map((role) => {
+              const [company, title, dates] = role.split(" · ");
+              return (
+                <div key={company} style={{ borderTop: `1px solid ${S.bgBorder}`, padding: "22px 0" }}>
+                  <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, marginBottom: "8px" }}>{dates}</p>
+                  <h3 style={{ fontFamily: S.serif, fontSize: "25px", color: S.textPrimary, lineHeight: 1.2, marginBottom: "6px" }}>{company}</h3>
+                  <p style={{ fontFamily: S.mono, fontSize: "14px", lineHeight: 1.6, color: S.textSecondary }}>{title}</p>
+                </div>
+              );
+            })}
+          </ScrollReveal>
+          <ScrollReveal delay={0.08}>
+            <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "20px" }}>Technical focus</p>
+            <div style={{ background: S.bgCard, border: `1px solid ${S.bgBorder}`, padding: "clamp(22px, 3vw, 36px)" }}>
+              <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textPrimary }}>{experience.skills}</p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PartnershipSection({ partnership, onBook }: {
+  partnership: { label: string; heading: string; body: string; closing: string; cta: string };
+  onBook: () => void;
+}) {
+  return (
+    <section style={{ background: S.bgSurface, padding: `120px ${PAD}`, borderTop: `1px solid ${S.bgBorder}` }}>
+      <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+        <ScrollReveal>
+          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>{partnership.label}</p>
+          <h2 style={{ fontFamily: S.serif, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.15, color: S.textPrimary, marginBottom: "28px" }}>{partnership.heading}</h2>
+          <div style={{ maxWidth: "720px" }}>
+            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "20px" }}>{partnership.body}</p>
+            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "32px" }}>{partnership.closing}</p>
+            <button onClick={onBook} style={{ fontFamily: S.mono, fontSize: "14px", color: S.accent, border: `1px solid ${S.accentDim}`, background: "transparent", padding: "14px 22px", cursor: "pointer" }}>{partnership.cta}</button>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+}
+
 export default function MemberPage() {
   const { memberId } = useParams<{ memberId?: string }>();
   const resolvedMemberId = memberId ?? "the-lead";
@@ -665,14 +727,18 @@ export default function MemberPage() {
 
   return (
     <PageLayout>
-      <main>
+      {(openBooking) => (
+      <main className={member.id === "the-lead" ? "about-me-page" : undefined}>
         <HeroSection member={member} page={page} />
+        {member.id === "the-lead" && "experience" in page && <ExperienceSection experience={page.experience} />}
         <PhilosophySection member={member} page={page} />
         <PrinciplesSection page={page} />
         <RoleInTrioSection page={page} />
         <BlogSection member={member} page={page} />
+        {member.id === "the-lead" && "partnership" in page && <PartnershipSection partnership={page.partnership} onBook={openBooking} />}
         <ClosingSection page={page} />
       </main>
+      )}
     </PageLayout>
   );
 }

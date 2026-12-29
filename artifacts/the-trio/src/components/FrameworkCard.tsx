@@ -18,10 +18,10 @@ const S = {
   bgCard: "#161616",
   bgBorder: "#222222",
   bgBack: "#111111",
-  textPrimary: "#F0EDE6",
-  textSecondary: "#888880",
+  textPrimary: "#C5BFB3",
+  textSecondary: "#9A958B",
   textMid: "#666660",
-  accent: "#C8A96E",
+  accent: "#B39A6D",
   serif: "'DM Serif Display', serif",
   mono: "'DM Mono', monospace",
 };
@@ -193,12 +193,12 @@ export function FrameworkCard({ tile, style }: FrameworkCardProps) {
                 alignSelf: "flex-start",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#F0EDE6";
-                e.currentTarget.style.borderBottomColor = "#F0EDE6";
+                e.currentTarget.style.color = "#C5BFB3";
+                e.currentTarget.style.borderBottomColor = "#C5BFB3";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = "#C8A96E";
-                e.currentTarget.style.borderBottomColor = "#C8A96E";
+                e.currentTarget.style.color = "#B39A6D";
+                e.currentTarget.style.borderBottomColor = "#B39A6D";
               }}
             >
               {tile.linkLabel}
