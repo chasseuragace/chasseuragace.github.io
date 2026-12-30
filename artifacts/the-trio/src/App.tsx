@@ -46,14 +46,15 @@ function PageMetadata() {
     meta('meta[name="description"]', "name", "description", page.description);
     meta('meta[property="og:title"]', "property", "og:title", page.title);
     meta('meta[property="og:description"]', "property", "og:description", page.description);
-    meta('meta[property="og:url"]', "property", "og:url", siteUrl + path);
+    const canonicalUrl = siteUrl + (path === "/" ? "/" : path + "/");
+    meta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = siteUrl + path;
+    canonical.href = canonicalUrl;
     let script = document.getElementById("page-structured-data");
     if (!script) {
       script = document.createElement("script");

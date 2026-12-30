@@ -35,4 +35,4 @@ for (const [path, page] of Object.entries(pages)) {
   await mkdir(dir, { recursive: true });
   await writeFile(resolve(dir, "index.html"), html);
 }
-await writeFile(resolve(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages).map(p => `  <url><loc>${siteUrl + p}</loc></url>`).join("\n")}\n</urlset>\n`);
+await writeFile(resolve(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages).map(p => `  <url><loc>${siteUrl + (p === "/" ? "/" : p + "/")}</loc></url>`).join("\n")}\n</urlset>\n`);

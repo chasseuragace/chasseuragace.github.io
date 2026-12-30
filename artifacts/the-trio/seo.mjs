@@ -46,14 +46,14 @@ export function structuredData(path) {
     "@graph": [
       person,
       { "@type": "WebSite", "@id": siteUrl + "/#website", url: siteUrl + "/", name: "The Lead", author: { "@id": person["@id"] } },
-      { "@type": path.includes("/blog/") ? "BlogPosting" : path === "/the-lead" ? "AboutPage" : "WebPage", "@id": siteUrl + path + "#webpage", url: siteUrl + path, name: page.title, ...(path.includes("/blog/") ? { headline: page.heading, author: { "@id": person["@id"] }, datePublished: page.date } : {}), description: page.description, isPartOf: { "@id": siteUrl + "/#website" }, about: { "@id": person["@id"] } }
+      { "@type": path.includes("/blog/") ? "BlogPosting" : path === "/the-lead" ? "AboutPage" : "WebPage", "@id": siteUrl + (path === "/" ? "/" : path + "/") + "#webpage", url: siteUrl + (path === "/" ? "/" : path + "/"), name: page.title, ...(path.includes("/blog/") ? { headline: page.heading, author: { "@id": person["@id"] }, datePublished: page.date } : {}), description: page.description, isPartOf: { "@id": siteUrl + "/#website" }, about: { "@id": person["@id"] } }
     ]
   };
 }
 export const escapeHtml = (s) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 export function renderMetadata(path) {
   const page = pages[path] || pages["/"];
-  const url = siteUrl + path;
+  const url = siteUrl + (path === "/" ? "/" : path + "/");
   return `<title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}" />
     <link rel="canonical" href="${url}" />
