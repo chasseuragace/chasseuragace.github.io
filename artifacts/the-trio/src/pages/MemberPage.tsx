@@ -176,8 +176,8 @@ function PhilosophySection({ member, page }: { member: Member; page: Page }) {
               <ScrollReveal key={i} delay={i * 0.1}>
                 <p
                   style={{
-                    fontFamily: S.mono,
-                    fontSize: "15px",
+                    fontFamily: S.body,
+                    fontSize: "17px",
                     lineHeight: 1.75,
                     color: S.textSecondary,
                     marginBottom: "24px",
@@ -212,8 +212,8 @@ function PhilosophySection({ member, page }: { member: Member; page: Page }) {
               </p>
               <p
                 style={{
-                  fontFamily: S.mono,
-                  fontSize: "13px",
+                  fontFamily: S.body,
+                  fontSize: "15px",
                   color: S.textMid,
                   lineHeight: 1.6,
                 }}
@@ -328,8 +328,8 @@ function PrincipleCard({ principle }: { principle: { number: string; title: stri
       </h3>
       <p
         style={{
-          fontFamily: S.mono,
-          fontSize: "14px",
+          fontFamily: S.body,
+          fontSize: "16px",
           lineHeight: 1.7,
           color: S.textSecondary,
         }}
@@ -439,8 +439,8 @@ function RoleInTrioSection({ page }: { page: Page }) {
                   </h3>
                   <p
                     style={{
-                      fontFamily: S.mono,
-                      fontSize: "13px",
+                      fontFamily: S.body,
+                      fontSize: "15px",
                       lineHeight: 1.7,
                       color: S.textSecondary,
                     }}
@@ -575,8 +575,8 @@ function BlogCard({ member, post }: { member: Member; post: BlogEntry }) {
           </h3>
           <p
             style={{
-              fontFamily: S.mono,
-              fontSize: "14px",
+              fontFamily: S.body,
+              fontSize: "16px",
               lineHeight: 1.7,
               color: S.textSecondary,
             }}
@@ -662,7 +662,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
           <h2 style={{ fontFamily: S.serif, color: S.textPrimary, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.15, marginBottom: "24px" }}>
             {experience.heading}
           </h2>
-          <p style={{ color: S.textSecondary, fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, maxWidth: "700px", marginBottom: "64px" }}>
+          <p style={{ color: S.textSecondary, fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, maxWidth: "65ch", marginBottom: "64px" }}>
             {experience.summary}
           </p>
         </ScrollReveal>
@@ -675,7 +675,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
                 <div key={company} style={{ borderTop: `1px solid ${S.bgBorder}`, padding: "22px 0" }}>
                   <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, marginBottom: "8px" }}>{dates}</p>
                   <h3 style={{ fontFamily: S.serif, fontSize: "25px", color: S.textPrimary, lineHeight: 1.2, marginBottom: "6px" }}>{company}</h3>
-                  <p style={{ fontFamily: S.mono, fontSize: "14px", lineHeight: 1.6, color: S.textSecondary }}>{title}</p>
+                  <p style={{ fontFamily: S.body, fontSize: "15px", lineHeight: 1.6, color: S.textSecondary }}>{title}</p>
                 </div>
               );
             })}
@@ -684,7 +684,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
         <div id="technical-focus" style={{ marginTop: "64px" }}>
           <ScrollReveal>
             <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "16px" }}>Technical focus</p>
-            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, maxWidth: "760px", marginBottom: "32px" }}>{experience.skills}</p>
+            <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, maxWidth: "760px", marginBottom: "32px" }}>{experience.skills}</p>
           </ScrollReveal>
           <div className="technical-focus-grid">
             {experience.focus?.map((focus, index) => (
@@ -692,7 +692,7 @@ function ExperienceSection({ experience }: { experience: { heading: string; summ
                 <article style={{ height: "100%", background: S.bgCard, border: `1px solid ${S.bgBorder}`, padding: "clamp(22px, 3vw, 32px)" }}>
                   <p aria-hidden="true" style={{ fontFamily: S.mono, fontSize: "11px", color: S.accent, marginBottom: "18px" }}>{String(index + 1).padStart(2, "0")}</p>
                   <h3 style={{ fontFamily: S.serif, fontSize: "24px", lineHeight: 1.2, color: S.textPrimary, marginBottom: "14px" }}>{focus.label}</h3>
-                  <p style={{ fontFamily: S.serif, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary }}>{focus.body}</p>
+                  <p style={{ fontFamily: S.body, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary }}>{focus.body}</p>
                 </article>
               </ScrollReveal>
             ))}
@@ -714,8 +714,8 @@ function PartnershipSection({ partnership, onBook }: {
           <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textSecondary, marginBottom: "16px" }}>{partnership.label}</p>
           <h2 style={{ fontFamily: S.serif, fontSize: "clamp(32px, 4vw, 52px)", lineHeight: 1.15, color: S.textPrimary, marginBottom: "28px" }}>{partnership.heading}</h2>
           <div style={{ maxWidth: "720px" }}>
-            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "20px" }}>{partnership.body}</p>
-            <p style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "32px" }}>{partnership.closing}</p>
+            <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "20px" }}>{partnership.body}</p>
+            <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "32px" }}>{partnership.closing}</p>
             <button onClick={onBook} style={{ fontFamily: S.mono, fontSize: "14px", color: S.accent, border: `1px solid ${S.accentDim}`, background: "transparent", padding: "14px 22px", cursor: "pointer" }}>{partnership.cta}</button>
           </div>
         </ScrollReveal>

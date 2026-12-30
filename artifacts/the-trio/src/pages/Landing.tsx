@@ -92,8 +92,8 @@ function HeroSection({ onBookClick }: { onBookClick: () => void }) {
         <motion.p
           variants={itemVariants(0.45)}
           style={{
-            fontFamily: S.mono,
-            fontSize: "16px",
+            fontFamily: S.body,
+            fontSize: "17px",
             lineHeight: 1.75,
             color: S.textSecondary,
             maxWidth: "480px",
@@ -246,7 +246,7 @@ function ProblemSection() {
                     >
                       {item.label}
                     </p>
-                    <p style={{ fontFamily: S.mono, fontSize: "15px", lineHeight: 1.7, color: S.textPrimary }}>
+                    <p style={{ fontFamily: S.body, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary }}>
                       {item.body}
                     </p>
                   </div>
@@ -270,7 +270,7 @@ function ProblemSection() {
                 &ldquo;{content.problem.pullQuote}&rdquo;
               </p>
 
-              <p style={{ fontFamily: S.mono, fontSize: "15px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "32px" }}>
+              <p style={{ fontFamily: S.body, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "32px" }}>
                 {content.problem.pullQuoteBody}
               </p>
 
@@ -392,7 +392,7 @@ function StageCard({ stage, index, lineInView }: { stage: typeof content.process
       <h3 style={{ fontFamily: S.serif, fontSize: "18px", color: S.textPrimary, marginBottom: "12px", lineHeight: 1.2 }}>
         {stage.title}
       </h3>
-      <p style={{ fontFamily: S.mono, fontSize: "13px", lineHeight: 1.6, color: S.textSecondary }}>
+      <p style={{ fontFamily: S.body, fontSize: "15px", lineHeight: 1.65, color: S.textSecondary }}>
         {stage.body}
       </p>
     </div>
@@ -419,7 +419,7 @@ function TrioSection({ onBookClick }: { onBookClick: () => void }) {
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.08}>
-            {member.body.split("\n\n").map((paragraph) => <p key={paragraph} style={{ fontFamily: S.serif, fontSize: "18px", lineHeight: 1.75, color: S.textSecondary, marginBottom: "20px" }}>{paragraph}</p>)}
+            {member.body.split("\n\n").map((paragraph) => <p key={paragraph} style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "20px" }}>{paragraph}</p>)}
             <a href="/the-lead" style={{ display: "inline-block", fontFamily: S.mono, fontSize: "13px", color: S.accent, marginTop: "12px", textDecoration: "underline", textUnderlineOffset: "4px" }}>More about me →</a>
           </ScrollReveal>
         </div>
@@ -452,13 +452,13 @@ function MemberCard({ member }: { member: typeof content.trio.members[0] }) {
         {member.title}
       </h3>
 
-      <p style={{ fontFamily: S.mono, fontSize: "14px", lineHeight: 1.5, color: S.accent, marginBottom: "20px" }}>
+      <p style={{ fontFamily: S.body, fontSize: "16px", lineHeight: 1.6, color: S.accent, marginBottom: "20px" }}>
         {member.plain}
       </p>
 
       <div style={{ height: "1px", background: S.bgBorder, marginBottom: "20px" }} />
 
-      <div style={{ fontFamily: S.mono, fontSize: "14px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "28px" }}>
+      <div style={{ fontFamily: S.body, fontSize: "16px", lineHeight: 1.7, color: S.textSecondary, marginBottom: "28px" }}>
         {member.body.split("\n\n").map((para, i) => (
           <p key={i} style={{ marginBottom: i < member.body.split("\n\n").length - 1 ? "16px" : "0" }}>{para}</p>
         ))}
@@ -514,7 +514,7 @@ function FrameworksSection() {
               <span key={i} style={{ display: "block" }}>{line}</span>
             ))}
           </h2>
-          <p style={{ fontFamily: S.mono, fontSize: "16px", lineHeight: 1.6, color: S.textSecondary, maxWidth: "640px", marginBottom: "64px" }}>
+          <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, maxWidth: "640px", marginBottom: "64px" }}>
             {content.frameworks.subheading}
           </p>
         </ScrollReveal>
@@ -559,7 +559,7 @@ function CTASection({ onBookClick }: { onBookClick: () => void }) {
 
       <div style={{ position: "relative", zIndex: 1 }}>
         <ScrollReveal>
-          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.textGhost, marginBottom: "24px" }}>
+          <p style={{ fontFamily: S.mono, fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", color: S.accent, marginBottom: "24px" }}>
             {content.cta.label}
           </p>
         </ScrollReveal>
@@ -583,9 +583,9 @@ function CTASection({ onBookClick }: { onBookClick: () => void }) {
         <ScrollReveal delay={0.2}>
           <p
             style={{
-              fontFamily: S.mono,
-              fontSize: "16px",
-              lineHeight: 1.75,
+              fontFamily: S.body,
+              fontSize: "17px",
+              lineHeight: 1.7,
               color: S.textSecondary,
               maxWidth: "520px",
               margin: "0 auto 48px",

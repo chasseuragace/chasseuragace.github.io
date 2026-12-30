@@ -159,7 +159,7 @@ function CaseStudy({ caseStudy }: { caseStudy: Category["caseStudy"] }) {
         style={{
           display: "grid",
           gridTemplateColumns: "minmax(0, 1fr)",
-          maxWidth: "760px",
+          maxWidth: "75ch",
           gap: "28px",
           marginBottom: "64px",
         }}
@@ -170,7 +170,7 @@ function CaseStudy({ caseStudy }: { caseStudy: Category["caseStudy"] }) {
             <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.accent, marginBottom: "14px" }}>
               {item.number} / {item.label}
             </p>
-            <p style={{ fontFamily: S.serif, fontSize: "16px", lineHeight: 1.75, color: S.textPrimary }}>
+            <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary }}>
               {item.body}
             </p>
           </div>
@@ -247,7 +247,7 @@ function Architecture({ architecture }: { architecture: Category["architecture"]
       <h3 style={{ fontFamily: S.serif, fontSize: "clamp(26px, 3.2vw, 40px)", color: S.textPrimary, marginBottom: "20px" }}>
         {architecture.title}
       </h3>
-      <p style={{ fontFamily: S.serif, fontSize: "17px", lineHeight: 1.75, color: S.textPrimary, maxWidth: "760px", marginBottom: "32px" }}>
+      <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary, maxWidth: "760px", marginBottom: "32px" }}>
         {architecture.description}
       </p>
       {architecture.diagram ? <MermaidDiagram source={architecture.diagram} /> : (
@@ -268,7 +268,7 @@ function Architecture({ architecture }: { architecture: Category["architecture"]
       {architecture.details?.map((detail) => (
         <div key={detail.label} style={{ borderTop: `1px solid ${S.bgBorder}`, marginTop: "28px", paddingTop: "20px", maxWidth: "760px" }}>
           <h4 style={{ fontFamily: S.mono, fontSize: "13px", color: S.accent, marginBottom: "10px" }}>{detail.label}</h4>
-          <p style={{ fontFamily: S.serif, fontSize: "16px", lineHeight: 1.75, color: S.textPrimary }}>{detail.body}</p>
+          <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary }}>{detail.body}</p>
         </div>
       ))}
     </section>
@@ -446,7 +446,7 @@ export default function Portfolio() {
             ) : view === "architecture" ? (
               <Architecture architecture={active.architecture} />
             ) : active.experience && (
-              <section style={{ maxWidth: "760px", marginBottom: "64px" }}>
+              <section style={{ maxWidth: "75ch", marginBottom: "64px" }}>
                 <p style={{ fontFamily: S.mono, fontSize: "11px", color: S.accent, marginBottom: "16px" }}>Experience · {active.tabLabel}</p>
                 <h3 style={{ fontFamily: S.serif, fontSize: "clamp(26px, 3.2vw, 40px)", lineHeight: 1.2, color: S.textPrimary, marginBottom: "32px" }}>
                   {active.experience.title}
@@ -454,7 +454,7 @@ export default function Portfolio() {
                 {active.experience.sections.map((section) => (
                   <div key={section.label} style={{ borderTop: `1px solid ${S.bgBorder}`, padding: "22px 0" }}>
                     <h4 style={{ fontFamily: S.mono, fontSize: "13px", color: S.accent, marginBottom: "12px" }}>{section.label}</h4>
-                    <p style={{ fontFamily: S.serif, fontSize: "17px", lineHeight: 1.75, color: S.textPrimary }}>{section.body}</p>
+                    <p style={{ fontFamily: S.body, fontSize: "17px", lineHeight: 1.7, color: S.textSecondary }}>{section.body}</p>
                     {section.url && <a href={section.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "12px", color: S.accent, fontFamily: S.mono, fontSize: "13px", textDecoration: "underline" }}>{section.linkLabel ?? section.url} ↗</a>}
                     {section.links && <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", marginTop: "12px" }}>
                       {section.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{ color: S.accent, fontFamily: S.mono, fontSize: "13px", textDecoration: "underline" }}>{link.label} ↗</a>)}

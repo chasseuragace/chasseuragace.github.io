@@ -18,12 +18,13 @@ const S = {
   bgCard: "#161616",
   bgBorder: "#222222",
   bgBack: "#111111",
-  textPrimary: "#C5BFB3",
-  textSecondary: "#9A958B",
+  textPrimary: "#C9C2B6",
+  textSecondary: "#AAA69C",
   textMid: "#666660",
-  accent: "#B39A6D",
+  accent: "#B99A62",
   serif: "'DM Serif Display', serif",
   mono: "'DM Mono', monospace",
+  body: "'IBM Plex Sans', sans-serif",
 };
 
 export function FrameworkCard({ tile, style }: FrameworkCardProps) {
@@ -101,8 +102,8 @@ export function FrameworkCard({ tile, style }: FrameworkCardProps) {
           </h3>
 
           <p style={{
-            fontFamily: S.mono,
-            fontSize: "13px",
+            fontFamily: S.body,
+            fontSize: "15px",
             lineHeight: 1.65,
             color: S.textSecondary,
             flex: 1,

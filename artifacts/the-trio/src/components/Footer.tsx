@@ -27,7 +27,7 @@ export function Footer() {
           {content.footer.wordmark}
         </span>
 
-        <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.textGhost, textAlign: "center" }}>
+        <p style={{ fontFamily: S.mono, fontSize: "12px", color: S.textSecondary, textAlign: "center" }}>
           {content.footer.subtitle}
         </p>
       </div>
@@ -43,7 +43,7 @@ export function Footer() {
 
       <div style={{ height: "1px", background: S.bgBorder, maxWidth: "1200px", margin: "0 auto 20px" }} />
 
-      <p style={{ fontFamily: S.mono, fontSize: "11px", color: S.textGhost, textAlign: "center" }}>
+      <p style={{ fontFamily: S.mono, fontSize: "11px", color: S.textSecondary, textAlign: "center" }}>
         {content.footer.copyright}
       </p>
     </footer>

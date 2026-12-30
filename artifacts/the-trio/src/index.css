@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 * {
@@ -12,10 +12,11 @@
   --bg-surface: #111111;
   --bg-card: #161616;
   --bg-border: #222222;
-  --text-primary: #C5BFB3;
-  --text-secondary: #9A958B;
+  --text-primary: #C9C2B6;
+  --text-body: #AAA69C;
+  --text-secondary: #AAA69C;
   --text-ghost: #333330;
-  --accent: #B39A6D;
+  --accent: #B99A62;
   --accent-dim: #7A6340;
   --success: #4A7C59;
   --error: #8B3A3A;
@@ -36,8 +37,11 @@ html {
 
 body {
   background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: 'DM Mono', monospace;
+  color: var(--text-body);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -83,9 +87,10 @@ body {
 }
 
 .blog-prose p {
-  font-family: 'DM Mono', monospace;
-  font-size: 15px;
-  line-height: 1.8;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
   color: var(--text-secondary);
   margin-bottom: 20px;
 }
@@ -120,9 +125,10 @@ body {
 
 .blog-prose ul,
 .blog-prose ol {
-  font-family: 'DM Mono', monospace;
-  font-size: 15px;
-  line-height: 1.8;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
   color: var(--text-secondary);
   margin-bottom: 20px;
   padding-left: 24px;
