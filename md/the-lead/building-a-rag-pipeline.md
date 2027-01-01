@@ -1,6 +1,7 @@
 ---
 title: The RAG System That Refuses to Hallucinate
 date: 2026-05-20
+category: AI & Agent Systems
 excerpt: I built a RAG system and tried to break it. I asked questions with no answers, injected false premises, demanded geography from a story that never named a country. It refused — gracefully, with citations. A journal entry about constraint-aware synthesis.
 ---
 

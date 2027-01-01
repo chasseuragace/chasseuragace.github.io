@@ -1,6 +1,7 @@
 ---
 title: From Vibe Coder to Software Engineer: The Hill You Need to Climb
 date: 2026-05-30
+category: Architecture & Reliability
 excerpt: Vibe coding isn't the enemy. Vibe coding "without architecture" is the enemy.
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Staging Intelligence: A Dramaturgical Framework for Designing Edge-Native Agentic Systems"
 date: 2026-04-08
+category: AI & Agent Systems
 excerpt: "Agent systems are better understood as staged plays — with worlds, characters, acts, and controlled improvisation — than as traditional workflows. The Lead's master's thesis."
 ---
 

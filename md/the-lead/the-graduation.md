@@ -1,6 +1,7 @@
 ---
 title: The RAG System That Finally Stopped Writing Code It Already Built
 date: 2026-07-23
+category: AI & Agent Systems
 excerpt: I built a RAG system that refuses to hallucinate and another that refuses to go stale. Then I looked at the stack and realized I was about to write eighty percent of a framework that already exists. The engine was never the product. A journal entry about graduating the POC.
 ---
 

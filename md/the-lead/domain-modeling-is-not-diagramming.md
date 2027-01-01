@@ -1,6 +1,7 @@
 ---
 title: Domain Modeling Is Not Diagramming
 date: 2026-04-02
+category: Architecture & Reliability
 excerpt: Most teams confuse domain modeling with drawing boxes and arrows. A domain model is not a diagram — it is an understanding.
 ---
 

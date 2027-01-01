@@ -1,6 +1,7 @@
 ---
 title: Payment System Architecture for Multi-Module Platforms
 date: 2026-04-09
+category: Architecture & Reliability
 excerpt: When multiple booking modules share a platform, payment cannot live inside any one of them. It must be extracted, made generic, and governed by a single contract. Here is how.
 ---
 

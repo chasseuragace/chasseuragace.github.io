@@ -1,6 +1,7 @@
 ---
 title: The Quiet Cost of Not Having a Website
 date: 2026-11-15
+category: Product & Delivery
 excerpt: A café website does not need to be an expensive, months-long project. Mozzo and Mandaar show what changes when a business becomes easy to find, easy to trust, and easy to choose — and the engineering system behind making that repeatable.
 ---
 

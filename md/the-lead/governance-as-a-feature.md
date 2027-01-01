@@ -1,6 +1,7 @@
 ---
 title: Governance as a Feature: The Retail System That Can't Lie About Itself
 date: 2026-06-24
+category: Architecture & Reliability
 excerpt: Three weeks ago I called vibe-coded software a liability. This is the counter-proof — a multi-store retail platform AI wrote most of, built so its permissions, its documentation, and its money can't silently drift from reality. Including an honest account of what's still broken.
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: The Balcony Pattern: Building Deterministic Software With a Non-Deterministic Companion
 date: 2026-06-15
+category: AI & Agent Systems
 excerpt: Notes from building Piper — a voice layer that turned into a study of how humans and dumb-but-useful models actually collaborate. The deterministic layer's job is to hold the non-deterministic layer accountable to ground truth.
-
 ---
 
 # The Balcony Pattern: Building Deterministic Software With a Non-Deterministic Companion

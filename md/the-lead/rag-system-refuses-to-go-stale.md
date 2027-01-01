@@ -1,6 +1,7 @@
 ---
 title: The RAG System That Refuses to Go Stale
 date: 2026-06-25
+category: AI & Agent Systems
 excerpt: Last month I built a RAG system that refuses to hallucinate. Then a simpler question broke my own design — what happens when a client has a hundred documents and forty of them change every day? "Clear and rebuild" doesn't survive contact with that. A journal entry about the slower kind of lie.
 ---
 

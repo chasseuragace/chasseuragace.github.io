@@ -1,8 +1,8 @@
 ---
 title: On Agile, AI, and the One Engineering Problem That Refuses to Die
 date: 2026-05-31
+category: Product & Delivery
 excerpt: The problem is whether the humans who can reason in a particular way are producing more humans who can reason the same way — or whether they are stepping into architectural roles, encoding their judgment, and quietly taking the generative structure of that judgment with them.
-
 ---
 
 

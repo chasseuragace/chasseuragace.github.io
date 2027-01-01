@@ -1,8 +1,8 @@
 ---
 title: The Second Loop Closes: When the Observed Talks Back
 date: 2026-07-03
+category: AI & Agent Systems
 excerpt: The sequel to the Balcony Pattern. The observer used to fire verdicts into the void and never learn if it was right. Closing that loop meant designing a protocol between minds of unequal ability — and discovering that the schema is a prompt, feedback must inform but never override, and a loop that labels its own output can start to grade itself.
-
 ---
 
 # The Second Loop Closes: When the Observed Talks Back

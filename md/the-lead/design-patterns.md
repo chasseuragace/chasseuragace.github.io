@@ -1,6 +1,7 @@
 ---
 title: Design Patterns in Dart
 date: 2026-06-10
+category: Architecture & Reliability
 excerpt: All 23 Gang of Four patterns in Dart. For each one — what was going wrong, what the pattern fixes, and a minimal, runnable example. The wrong-way snippets are real patterns of pain, not strawmen.
 ---
 

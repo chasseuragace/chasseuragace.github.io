@@ -1,6 +1,7 @@
 ---
 title: One Pattern Every Vibe Coder Should Know: Stop Duplicate Writes
 date: 2026-07-12
+category: Architecture & Reliability
 excerpt: You're building the whole stack and most of it works — until two requests arrive in the same millisecond. The thing that breaks first is concurrency. Here's the one pattern that fixes it, and the exact keywords to drop into your prompt so your agent writes it for you.
 ---
 
